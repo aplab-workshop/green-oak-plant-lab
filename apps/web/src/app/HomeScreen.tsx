@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LogOut, Play, UserRound } from 'lucide-react';
 import { PlantView } from '../scene/PlantView';
 import { DEMO } from '../demo/mode';
@@ -9,10 +9,14 @@ import { LevelSelect } from '../game/LevelScreens';
 import { useLabStore } from '../store/labStore';
 import { DetailDialog } from './DetailDialog';
 import { homeGate, homeGreeting, type HomeTarget } from './homeModel';
+import { markPrologueSeen, prologueSeen, shouldPlayPrologue } from './prologue';
+import { PrologueScreen } from './PrologueScreen';
+import { sendCommand } from '../store/api';
 
 /**
  * หน้า Home / Main Menu (P58 / SPEC § 4.49) — Overlay บนฉาก 3D เดิมแบบไม่มี HUD
  * เริ่มเกม → เข้า HUD ปกติ · ด่าน → เลือกแล้วเข้าเกม · อันดับ (เมื่อ Login)
+ * P59 (SPEC § 4.50): ครั้งแรกแทรก Prologue ก่อนไปต่อ · ปุ่มเรื่องราวดูซ้ำได้
  * W2 (SPEC § 4.39): ระบบบัญชีเปิด → ต้อง Login หรือเลือก Guest ก่อน แล้วไปต่อยังสิ่งที่กดไว้
  */
 export function HomeScreen({ onPlay }: { onPlay: () => void }) {
@@ -20,6 +24,8 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
   /** สิ่งที่ผู้เล่นกดไว้ก่อน Login — null = ไม่ได้เปิดหน้าต่าง Login */
   const [auth, setAuth] = useState<HomeTarget | null>(null);
   const [board, setBoard] = useState(false);
+  /** Prologue ที่เปิดอยู่: ดูจบแล้วไปไหน (home = ดูซ้ำ กลับหน้าเดิม) */
+  const [story, setStory] = useState<HomeTarget | 'home' | null>(null);
   const status = useAuthStore((s) => s.status);
   const player = useAuthStore((s) => s.player);
   const message = useAuthStore((s) => s.message);
@@ -37,7 +43,23 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
   }, [status]);
 
   const gate = homeGate(status);
-  const open = (target: HomeTarget) => (target === 'play' ? onPlay() : setLevels(true));
+  // ปุ่มหลักถูกปิดระหว่างเชื่อมต่อ autoFocus จึงไม่ติด — พร้อมแล้วค่อย Focus ให้กด Enter เริ่มได้
+  const primary = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (gate !== 'wait' && document.activeElement === document.body) primary.current?.focus();
+  }, [gate]);
+  const go = (target: HomeTarget) => (target === 'play' ? onPlay() : setLevels(true));
+  const open = (target: HomeTarget) => (shouldPlayPrologue(prologueSeen(), resuming) ? setStory(target) : go(target));
+  const replayStory = () => {
+    const snap = useLabStore.getState().snapshot;
+    if (snap?.game.status === 'playing' && !snap.paused) void sendCommand({ type: 'pause' });
+    setStory('home');
+  };
+  const storyDone = () => {
+    markPrologueSeen();
+    setStory(null);
+    if (story && story !== 'home') go(story);
+  };
   const request = (target: HomeTarget) => {
     if (gate === 'go') open(target);
     else if (gate === 'login') setAuth(target);
@@ -61,7 +83,7 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
       </header>
       <div className="home-actions">
         <div className="home-buttons">
-          <button type="button" autoFocus className="home-btn home-btn-primary" onClick={() => request('play')} disabled={gate === 'wait'}>
+          <button ref={primary} type="button" className="home-btn home-btn-primary" onClick={() => request('play')} disabled={gate === 'wait'}>
             <Play size={28} fill="currentColor" aria-hidden /> {status === 'checking' ? 'กำลังเชื่อมต่อ…' : resuming ? 'เล่นต่อ' : 'เริ่มเกม'}
           </button>
           <div className="home-minis">
@@ -71,6 +93,9 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
             {status === 'signedIn' && <button type="button" className="home-mini" onClick={() => setBoard(true)}>
               <span aria-hidden>🏆</span> อันดับ
             </button>}
+            <button type="button" className="home-mini" onClick={replayStory}>
+              <span aria-hidden>🎬</span> เรื่องราว
+            </button>
           </div>
           {status === 'checking' && slow && <p role="status" className="home-auth-error">
             ⏳ Server กำลังตื่น (แพ็กเกจฟรีหลับเมื่อไม่มีคนใช้) อาจใช้เวลาถึง 1 นาที
@@ -94,6 +119,7 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
         🧑‍🏫 สำหรับครู
       </a>
     )}
+    {story && <PrologueScreen onDone={storyDone} />}
     {levels && <DetailDialog title="🗺️ เลือกด่าน" close={() => setLevels(false)}>
       <LevelSelect onDone={onPlay} />
     </DetailDialog>}

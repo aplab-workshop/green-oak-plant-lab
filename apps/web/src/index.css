@@ -284,8 +284,34 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   .home-title h1 { font-size: clamp(52px, 19vw, 84px); }
   .home-actions { flex-direction: column-reverse; align-items: center; gap: 16px; }
   .home-buttons { width: min(340px, 100%); }
+  .home-mini { gap: 5px; padding: 10px 4px; font-size: 16px; }
   .home-mascot { width: 92px; margin-left: -190px; }
   .home-say { display: none; }
+}
+
+/* ===== P59: Prologue — กล่องคำพูดบนฉาก (SPEC § 4.50) ===== */
+.prologue { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: linear-gradient(#0d241ab3, #0d241a66 45%, #0d241ae6); color: var(--game-ink); font-family: var(--font-game); cursor: pointer; }
+.prologue::backdrop { background: transparent; }
+/* ระหว่างเล่าเรื่องเหลือแค่ฉาก — ซ่อนด้วย opacity เพื่อให้ปุ่มเดิมรับ Focus คืนได้ */
+.home-screen:has(.prologue) :is(.home-shade, .home-menu, .home-account, .home-admin-link) { opacity: 0; }
+.prologue-pose { position: absolute; bottom: calc(5vh + 176px); left: 7vw; height: min(56vh, 520px); max-width: 80vw; object-fit: contain; user-select: none; animation: prologue-in 0.28s ease-out; }
+.prologue-box { position: absolute; right: 5vw; bottom: 5vh; left: 5vw; display: flex; min-height: 190px; flex-direction: column; justify-content: space-between; gap: 14px; border: 4px solid var(--game-ink); border-radius: 26px; background: var(--game-paper); padding: 38px 36px 22px; }
+.prologue-name { position: absolute; top: -26px; left: 34px; border: 4px solid var(--game-ink); border-radius: 16px; background: var(--game-orange); padding: 3px 22px; font-size: 21px; font-weight: 600; color: white; }
+.prologue-text { max-width: 42em; font-size: clamp(19px, 2.1vw, 28px); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.prologue-foot { display: flex; align-items: center; justify-content: space-between; }
+.prologue-dots { display: flex; gap: 7px; }
+.prologue-dots i { width: 12px; height: 12px; border: 2px solid var(--game-ink); border-radius: 50%; }
+.prologue-dots i.on { background: var(--game-ink); }
+.prologue-next { border-radius: 14px; background: var(--game-leaf-dark); padding: 8px 22px; font-size: 18px; font-weight: 600; color: white; }
+.prologue-next:hover { background: var(--game-ink); }
+.prologue-skip { position: absolute; top: 24px; right: 5vw; border: 2px solid #ffffffb3; border-radius: 12px; background: #0d241a99; padding: 7px 16px; font-size: 16px; font-weight: 500; color: white; }
+.prologue-skip:hover { background: var(--game-ink); }
+.prologue-next:focus-visible, .prologue-skip:focus-visible { outline: 4px solid var(--game-sun); outline-offset: 3px; }
+@keyframes prologue-in { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { .prologue-pose { animation: none; } }
+@media (max-width: 699px) {
+  .prologue-pose { bottom: calc(5vh + 210px); height: 38vh; }
+  .prologue-box { min-height: 220px; padding: 34px 20px 18px; }
 }
 
 /* หน้าต่างที่เปิดจาก Home ใช้ชุดสไตล์เดียวกัน (Dialog อยู่ใน .home-screen จึงได้ฟอนต์ตาม) */

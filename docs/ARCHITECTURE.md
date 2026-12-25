@@ -1003,3 +1003,9 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 - `main.tsx` import `@fontsource/mitr` (OFL) เฉพาะ latin/thai น้ำหนัก 400–700 — Vite รวมไฟล์ woff2 ใน `dist`
 - `app/homeModel.ts`: `homeGate(status)` ตัดสิน go/login/wait ที่เดียว; `HomeScreen` เก็บ `auth: HomeTarget | null` = สิ่งที่กดไว้ก่อน Login แล้วทำต่อเมื่อเสร็จ
 - `HomeViewOffset` จอแคบเลื่อนฉากขึ้น 5 % (เดิมเลื่อนลง 18 %) เพราะปุ่มย้ายลงล่าง
+
+### 11.63 Implementation Notes (P59 — Prologue)
+
+- `app/prologue.ts`: ข้อความ + ท่า Mascot, จำว่าเคยดูใน localStorage (มีตัวแปรสำรองเมื่อ Storage ถูกปิด); `app/PrologueScreen.tsx`: `<dialog>` เต็มจอ คลิกที่ใดก็ได้ = ถัดไป
+- `HomeScreen`: `story: HomeTarget | "home" | null` = ดูจบแล้วไปไหน; ลำดับคือ Login gate → Prologue (ครั้งแรก) → เป้าหมาย
+- ท่าใหม่ `public/mascot/{point,thumb,dash}.webp` ตัดจาก Pose Reference Sheet (ขยาย 2 เท่า ลบพื้นขาว); `run.png`/`happy.png` เดิมของฉาก 3D ไม่แตะ
