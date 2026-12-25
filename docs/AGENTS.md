@@ -288,3 +288,8 @@ Green Oak Virtual Plant Lab คือห้องแล็บเสมือน�
 
 ### สถานะเพิ่มเติม 2026-11-24 — P57 ปิด Free Play
 - เสร็จและ commit: การ์ด Free Play กดไม่ได้ + "เร็ว ๆ นี้" (SPEC § 4.48) — ผู้ใช้ยังไม่เริ่มพัฒนา Free Play; อย่าเปิดคืนโดยไม่ถามผู้ใช้
+
+### สถานะเพิ่มเติม 2026-12-25 — P58 หน้า Home ใหม่ (Milestone G)
+- ทำใน Worktree `.claude/worktrees/game-feel` (Branch `worktree-game-feel`) ยังไม่รวมเข้า main/ไม่ push: ชุดสไตล์เกม `--game-*` + ฟอนต์ Mitr, Home ใหม่ (SPEC § 4.49); tests 400/400
+- ผู้ใช้สั่ง: **หน้าตาในเกม (HUD) คงแบบเดิม** — ยกเลิก P62 อย่าเปลี่ยนสไตล์ HUD โดยไม่ถาม
+- ถัดไป P59 Prologue → P60 Role Brief + เอาคู่มือออก → P61 แผนที่ด่าน — รอผู้ใช้ตรวจรับ P58

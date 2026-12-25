@@ -1,25 +1,29 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, LogOut, Play, Trophy, UserRound } from 'lucide-react';
+import { LogOut, Play, UserRound } from 'lucide-react';
 import { PlantView } from '../scene/PlantView';
-import { GuidePanel } from '../dashboard/GuidePanel';
 import { DEMO } from '../demo/mode';
 import { initAuth, logout, useAuthStore } from '../store/authStore';
 import { AuthDialog } from './AuthDialog';
 import { LeaderboardPanel } from '../game/Leaderboard';
+import { LevelSelect } from '../game/LevelScreens';
+import { useLabStore } from '../store/labStore';
 import { DetailDialog } from './DetailDialog';
+import { homeGate, homeGreeting, type HomeTarget } from './homeModel';
 
 /**
- * หน้า Home / Main Menu (P52 / SPEC § 4.35) — Overlay บนฉาก 3D เดิมแบบไม่มี HUD
- * Play → เข้า HUD ปกติ · คู่มือการปลูก → Modal คู่มือเกม ปิดแล้วกลับมาที่นี่
- * W2 (SPEC § 4.39): ระบบบัญชีเปิด → ต้อง Login ก่อน Play
+ * หน้า Home / Main Menu (P58 / SPEC § 4.49) — Overlay บนฉาก 3D เดิมแบบไม่มี HUD
+ * เริ่มเกม → เข้า HUD ปกติ · ด่าน → เลือกแล้วเข้าเกม · อันดับ (เมื่อ Login)
+ * W2 (SPEC § 4.39): ระบบบัญชีเปิด → ต้อง Login หรือเลือก Guest ก่อน แล้วไปต่อยังสิ่งที่กดไว้
  */
 export function HomeScreen({ onPlay }: { onPlay: () => void }) {
-  const [guide, setGuide] = useState(false);
-  const [auth, setAuth] = useState(false);
+  const [levels, setLevels] = useState(false);
+  /** สิ่งที่ผู้เล่นกดไว้ก่อน Login — null = ไม่ได้เปิดหน้าต่าง Login */
+  const [auth, setAuth] = useState<HomeTarget | null>(null);
   const [board, setBoard] = useState(false);
   const status = useAuthStore((s) => s.status);
   const player = useAuthStore((s) => s.player);
   const message = useAuthStore((s) => s.message);
+  const resuming = useLabStore((s) => s.snapshot?.game.status === 'playing');
 
   useEffect(() => {
     if (useAuthStore.getState().status === 'checking') void initAuth();
@@ -32,9 +36,11 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
     return () => clearTimeout(t);
   }, [status]);
 
-  const play = () => {
-    if (status === 'off' || status === 'signedIn' || status === 'guest') onPlay();
-    else if (status === 'signedOut') setAuth(true);
+  const gate = homeGate(status);
+  const open = (target: HomeTarget) => (target === 'play' ? onPlay() : setLevels(true));
+  const request = (target: HomeTarget) => {
+    if (gate === 'go') open(target);
+    else if (gate === 'login') setAuth(target);
   };
 
   return <div className="home-screen">
@@ -46,24 +52,26 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
     </div>}
     {status === 'guest' && <div className="home-account">
       <span className="home-account-name text-slate-600"><UserRound size={16} /> ผู้เยี่ยมชม · ไม่บันทึก</span>
-      <button type="button" className="home-account-logout" onClick={() => setAuth(true)}>เข้าสู่ระบบ</button>
+      <button type="button" className="home-account-logout" onClick={() => setAuth('play')}>เข้าสู่ระบบ</button>
     </div>}
     <section className="home-menu" aria-label="เมนูหลัก">
       <header className="home-title">
-        <h1>GREEN OAK<br />VIRTUAL PLANT LAB</h1>
-        <p>ดูแลสวนของคุณให้เติบโต</p>
+        <h1><span>GREEN</span> <span>OAK</span></h1>
+        <p>ภารกิจผู้ดูแลเรือนกระจก</p>
       </header>
       <div className="home-actions">
         <div className="home-buttons">
-          <button type="button" autoFocus className="home-btn home-btn-primary" onClick={play} disabled={status === 'checking' || status === 'error'}>
-            <Play size={26} fill="currentColor" /> {status === 'checking' ? 'กำลังเชื่อมต่อ…' : 'Play'}
+          <button type="button" autoFocus className="home-btn home-btn-primary" onClick={() => request('play')} disabled={gate === 'wait'}>
+            <Play size={28} fill="currentColor" aria-hidden /> {status === 'checking' ? 'กำลังเชื่อมต่อ…' : resuming ? 'เล่นต่อ' : 'เริ่มเกม'}
           </button>
-          <button type="button" className="home-btn home-btn-secondary" onClick={() => setGuide(true)}>
-            <BookOpen size={24} /> คู่มือการปลูก
-          </button>
-          {status === 'signedIn' && <button type="button" className="home-btn home-btn-secondary" onClick={() => setBoard(true)}>
-            <Trophy size={24} /> ตารางอันดับ
-          </button>}
+          <div className="home-minis">
+            <button type="button" className="home-mini" onClick={() => request('levels')} disabled={gate === 'wait'}>
+              <span aria-hidden>🗺️</span> ด่าน
+            </button>
+            {status === 'signedIn' && <button type="button" className="home-mini" onClick={() => setBoard(true)}>
+              <span aria-hidden>🏆</span> อันดับ
+            </button>}
+          </div>
           {status === 'checking' && slow && <p role="status" className="home-auth-error">
             ⏳ Server กำลังตื่น (แพ็กเกจฟรีหลับเมื่อไม่มีคนใช้) อาจใช้เวลาถึง 1 นาที
           </p>}
@@ -73,6 +81,7 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
         </div>
         {/* P54: Mascot โบกมือ เด้งแบบ Idle (DOM + CSS ไม่ใช่วัตถุในฉาก 3D) */}
         <figure className="home-mascot" aria-hidden="true">
+          <figcaption className="home-say">{homeGreeting(resuming)}</figcaption>
           <img src={`${import.meta.env.BASE_URL}mascot/wave.png`} alt="" draggable={false} />
           <span className="home-mascot-shadow" />
         </figure>
@@ -85,12 +94,12 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
         🧑‍🏫 สำหรับครู
       </a>
     )}
-    {guide && <DetailDialog title="📖 คู่มือการปลูก" close={() => setGuide(false)}>
-      <GuidePanel initialTab="routine" />
+    {levels && <DetailDialog title="🗺️ เลือกด่าน" close={() => setLevels(false)}>
+      <LevelSelect onDone={onPlay} />
     </DetailDialog>}
     {board && <DetailDialog title="🏆 ตารางอันดับ" close={() => setBoard(false)}>
       <LeaderboardPanel />
     </DetailDialog>}
-    {auth && <AuthDialog close={() => setAuth(false)} onDone={() => { setAuth(false); onPlay(); }} />}
+    {auth && <AuthDialog close={() => setAuth(null)} onDone={() => { setAuth(null); open(auth); }} />}
   </div>;
 }

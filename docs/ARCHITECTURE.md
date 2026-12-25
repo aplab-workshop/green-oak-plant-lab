@@ -996,3 +996,10 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 ### 11.61 Implementation Notes (P57 — Free Play Closed)
 
 - `game/LevelScreens.tsx` การ์ด Free Play เป็น `<button disabled>` (ใช้สไตล์ `.level-card:disabled` เดิมของด่านที่ล็อก) — ไม่ลบโค้ด Free Play ฝั่ง Server/Sim; เปิดใหม่ = คืน `onClick={() => void choose('free')}`
+
+### 11.62 Implementation Notes (P58 — Game Style + New Home)
+
+- `index.css`: ตัวแปร `--game-*` และ `--font-game` ที่ `:root`; ฟอนต์ใช้เฉพาะใต้ `.home-screen` (Dialog ที่เปิดจาก Home อยู่ใน DOM นี้จึงได้ตาม) — HUD ในเกมยังใช้ฟอนต์/สไตล์เดิม
+- `main.tsx` import `@fontsource/mitr` (OFL) เฉพาะ latin/thai น้ำหนัก 400–700 — Vite รวมไฟล์ woff2 ใน `dist`
+- `app/homeModel.ts`: `homeGate(status)` ตัดสิน go/login/wait ที่เดียว; `HomeScreen` เก็บ `auth: HomeTarget | null` = สิ่งที่กดไว้ก่อน Login แล้วทำต่อเมื่อเสร็จ
+- `HomeViewOffset` จอแคบเลื่อนฉากขึ้น 5 % (เดิมเลื่อนลง 18 %) เพราะปุ่มย้ายลงล่าง

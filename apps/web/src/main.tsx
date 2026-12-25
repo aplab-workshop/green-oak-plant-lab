@@ -1,5 +1,14 @@
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
+// P58: ฟอนต์เกมเก็บในโปรเจกต์ — โหลดได้แม้ห้องเรียนไม่มีเน็ต
+import '@fontsource/mitr/latin-400.css';
+import '@fontsource/mitr/thai-400.css';
+import '@fontsource/mitr/latin-500.css';
+import '@fontsource/mitr/thai-500.css';
+import '@fontsource/mitr/latin-600.css';
+import '@fontsource/mitr/thai-600.css';
+import '@fontsource/mitr/latin-700.css';
+import '@fontsource/mitr/thai-700.css';
 import './index.css';
 import { App } from './app/App';
 import { startConnection } from './store/wsClient';

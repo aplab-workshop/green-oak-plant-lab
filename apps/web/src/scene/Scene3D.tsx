@@ -67,14 +67,14 @@ function Ambience({ home = false }: { home?: boolean }) {
 
 /**
  * P52: หน้า Home — เลื่อนภาพ (View offset) ให้โรงเรือนเยื้องขวา เหลือที่ว่างฝั่งซ้ายสำหรับเมนู
- * จอแคบ (เมนูอยู่บน) เลื่อนลงแทน; ไม่ขยับกล้อง/Orbit จึงไม่มี Animation ที่เล่นเอง
+ * จอแคบ (P58: โลโก้บน ปุ่มล่าง) เลื่อนขึ้นเล็กน้อยให้ต้นผักอยู่ช่องกลาง; ไม่ขยับกล้อง/Orbit จึงไม่มี Animation ที่เล่นเอง
  */
 function HomeViewOffset() {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
   useEffect(() => {
     const narrow = size.width < 700;
-    camera.setViewOffset(size.width, size.height, narrow ? 0 : -size.width * 0.2, narrow ? -size.height * 0.18 : 0, size.width, size.height);
+    camera.setViewOffset(size.width, size.height, narrow ? 0 : -size.width * 0.2, narrow ? size.height * 0.05 : 0, size.width, size.height);
     camera.updateProjectionMatrix();
     return () => {
       camera.clearViewOffset();
