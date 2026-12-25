@@ -305,5 +305,5 @@ Green Oak Virtual Plant Lab คือห้องแล็บเสมือน�
 - Milestone G ครบ (P58–P61) — รอผู้ใช้ตรวจรับและตัดสินใจรวมเข้า main
 
 ### สถานะเพิ่มเติม 2026-12-25 — รวม Milestone G เข้า main
-- P58–P61 รวมเข้า `main` ในเครื่องแล้ว (fast-forward จาก `worktree-game-feel`); **ยังไม่ push** — เว็บจริงยังเป็น P57
+- P58–P61 รวมเข้า `main` ในเครื่องแล้ว (fast-forward จาก `worktree-game-feel`); push แล้ว 2026-12-25 — เว็บจริงเป็น P61 (Pages deploy ผ่าน, Render health ok)
 - เครื่องอื่นที่ดึงไปต้อง `npm install` (เพิ่ม `@fontsource/mitr`)
