@@ -6,7 +6,7 @@ import { refreshMyScores, useScoreStore } from '../store/scoreStore';
 import { sendCommand } from '../store/api';
 import { DEMO } from '../demo/mode';
 import { ROLE_BRIEF } from './briefText';
-import { LevelGoals, StarRule } from './RoleBrief';
+import { LevelGoals, LevelVideoButton, StarRule } from './RoleBrief';
 import { myBestText } from './Leaderboard';
 
 const LEVEL_ICON: Record<LevelId, string> = { L1: '🌱', L2: '🧪', L3: '🔥', L4: '🏆' };
@@ -70,7 +70,7 @@ export function LevelMap({ onDone }: { onDone: () => void }) {
         </div>
       </div>
       <LevelGoals level={level} />
-      <h4 className="map-how">เล่นยังไง</h4>
+      <div className="map-how"><h4>เล่นยังไง</h4><LevelVideoButton id={level.id} /></div>
       <ul className="map-play">
         {text.play.map((p) => <li key={p.see}>
           <span className="map-play-icon" aria-hidden="true">{p.icon}</span>

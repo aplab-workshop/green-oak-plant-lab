@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { CirclePlay, X } from 'lucide-react';
-import type { LevelInfo } from '@gol/shared';
+import type { LevelId, LevelInfo } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { DEVICE_ICON, DEVICE_NAME } from './deviceLabels';
 import { ROLE_BRIEF } from './briefText';
@@ -41,9 +41,8 @@ export function RoleBrief() {
   </div>;
 }
 
-/** คลิปวิธีเล่นของด่านปัจจุบัน (P65 / SPEC § 4.55) */
-export function LevelVideoButton() {
-  const id = useLabStore((s) => s.snapshot?.level?.id);
+/** คลิปวิธีเล่นของด่าน — ใช้ร่วมกับแผนที่ด่าน (P65 / SPEC § 4.55) */
+export function LevelVideoButton({ id }: { id: LevelId | undefined }) {
   const video = id && LEVEL_VIDEO[id];
   return video ? <VideoButton video={video} className="game-btn game-btn-alt"><CirclePlay size={22} aria-hidden /> ดูวิธีเล่น</VideoButton> : null;
 }
@@ -51,6 +50,7 @@ export function LevelVideoButton() {
 /** การ์ดที่เด้งก่อนเริ่มรอบ — ปิดโดยไม่เริ่มได้ (เริ่มทีหลังจากแถบบน) */
 export function RoleBriefDialog({ onAccept, onClose }: { onAccept: () => void; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const levelId = useLabStore((s) => s.snapshot?.level?.id);
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -62,7 +62,7 @@ export function RoleBriefDialog({ onAccept, onClose }: { onAccept: () => void; o
       <button type="button" className="brief-close" aria-label="ปิด" onClick={onClose}><X size={20} /></button>
       <RoleBrief />
       <div className="brief-actions">
-        <LevelVideoButton />
+        <LevelVideoButton id={levelId} />
         <button type="button" autoFocus className="game-btn brief-accept" onClick={onAccept}>รับภารกิจ</button>
       </div>
     </div>

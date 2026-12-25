@@ -8,7 +8,7 @@ export function VideoButton({ video, className, children }: { video: GameVideo; 
   const [playing, setPlaying] = useState(false);
   const release = useRef(() => {});
   return <>
-    <button type="button" className={className} onClick={() => { release.current = holdTime(); setPlaying(true); }}>{children}</button>
+    <button type="button" className={className} title={video.title} onClick={() => { release.current = holdTime(); setPlaying(true); }}>{children}</button>
     {playing && <DetailDialog className="video-dialog" title={video.title} close={() => { setPlaying(false); release.current(); }}>
       <div className="video-frame">
         <span>กำลังโหลดวิดีโอ…</span>

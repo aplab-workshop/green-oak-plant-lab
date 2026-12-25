@@ -124,7 +124,7 @@ export function App() {
       case 'actuators': return <ActuatorPanel />;
       case 'plant': return <PlantDetail />;
       // P60: อ่านภารกิจของด่านซ้ำได้จาก Dock
-      case 'scenario': return <>{gameMode && <><RoleBrief /><div className="brief-actions"><LevelVideoButton /></div></>}<ScenarioPanel /></>;
+      case 'scenario': return <>{gameMode && <><RoleBrief /><div className="brief-actions"><LevelVideoButton id={snap?.level?.id} /></div></>}<ScenarioPanel /></>;
       case 'trends': return <TrendChart selectedChart={chart} onChartChange={setChart} />;
       case 'timeline': return <EventLog />;
       case 'score': return <ScoreDetail />;
