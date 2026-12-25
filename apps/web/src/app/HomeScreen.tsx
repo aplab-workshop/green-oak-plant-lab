@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LogOut, Play, UserRound } from 'lucide-react';
+import { Clapperboard, LogOut, Map as MapIcon, Play, Trophy, UserRound } from 'lucide-react';
 import { PlantView } from '../scene/PlantView';
 import { DEMO } from '../demo/mode';
 import { initAuth, logout, useAuthStore } from '../store/authStore';
@@ -8,13 +8,13 @@ import { LeaderboardPanel } from '../game/Leaderboard';
 import { LevelMap } from '../game/LevelMap';
 import { useLabStore } from '../store/labStore';
 import { DetailDialog } from './DetailDialog';
-import { homeGate, homeGreeting, type HomeTarget } from './homeModel';
+import { homeGate, type HomeTarget } from './homeModel';
 import { markPrologueSeen, prologueSeen, shouldPlayPrologue } from './prologue';
 import { PrologueScreen } from './PrologueScreen';
 import { sendCommand } from '../store/api';
 
 /**
- * หน้า Home / Main Menu (P58 / SPEC § 4.49) — Overlay บนฉาก 3D เดิมแบบไม่มี HUD
+ * หน้า Home / Main Menu (หน้าตาเดิม P52/P54 + ปุ่มด่านและเรื่องราว — P63 / SPEC § 4.53) — Overlay บนฉาก 3D เดิมแบบไม่มี HUD
  * เริ่มเกม → เข้า HUD ปกติ · ด่าน → เลือกแล้วเข้าเกม · อันดับ (เมื่อ Login)
  * P59 (SPEC § 4.50): ครั้งแรกแทรก Prologue ก่อนไปต่อ · ปุ่มเรื่องราวดูซ้ำได้
  * W2 (SPEC § 4.39): ระบบบัญชีเปิด → ต้อง Login หรือเลือก Guest ก่อน แล้วไปต่อยังสิ่งที่กดไว้
@@ -78,25 +78,25 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
     </div>}
     <section className="home-menu" aria-label="เมนูหลัก">
       <header className="home-title">
-        <h1><span>GREEN</span> <span>OAK</span></h1>
-        <p>ภารกิจผู้ดูแลเรือนกระจก</p>
+        <h1>GREEN OAK<br />VIRTUAL PLANT LAB</h1>
+        <p>ดูแลสวนของคุณให้เติบโต</p>
       </header>
       <div className="home-actions">
         <div className="home-buttons">
           <button ref={primary} type="button" className="home-btn home-btn-primary" onClick={() => request('play')} disabled={gate === 'wait'}>
-            <Play size={28} fill="currentColor" aria-hidden /> {status === 'checking' ? 'กำลังเชื่อมต่อ…' : resuming ? 'เล่นต่อ' : 'เริ่มเกม'}
+            <Play size={26} fill="currentColor" /> {status === 'checking' ? 'กำลังเชื่อมต่อ…' : resuming ? 'เล่นต่อ' : 'Play'}
           </button>
-          <div className="home-minis">
-            <button type="button" className="home-mini" onClick={() => request('levels')} disabled={gate === 'wait'}>
-              <span aria-hidden>🗺️</span> ด่าน
+          <div className="home-pair">
+            <button type="button" className="home-btn home-btn-secondary" onClick={() => request('levels')} disabled={gate === 'wait'}>
+              <MapIcon size={22} /> ด่าน
             </button>
-            {status === 'signedIn' && <button type="button" className="home-mini" onClick={() => setBoard(true)}>
-              <span aria-hidden>🏆</span> อันดับ
-            </button>}
-            <button type="button" className="home-mini" onClick={replayStory}>
-              <span aria-hidden>🎬</span> เรื่องราว
+            <button type="button" className="home-btn home-btn-secondary" onClick={replayStory}>
+              <Clapperboard size={22} /> เรื่องราว
             </button>
           </div>
+          {status === 'signedIn' && <button type="button" className="home-btn home-btn-secondary" onClick={() => setBoard(true)}>
+            <Trophy size={24} /> ตารางอันดับ
+          </button>}
           {status === 'checking' && slow && <p role="status" className="home-auth-error">
             ⏳ Server กำลังตื่น (แพ็กเกจฟรีหลับเมื่อไม่มีคนใช้) อาจใช้เวลาถึง 1 นาที
           </p>}
@@ -106,7 +106,6 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
         </div>
         {/* P54: Mascot โบกมือ เด้งแบบ Idle (DOM + CSS ไม่ใช่วัตถุในฉาก 3D) */}
         <figure className="home-mascot" aria-hidden="true">
-          <figcaption className="home-say">{homeGreeting(resuming)}</figcaption>
           <img src={`${import.meta.env.BASE_URL}mascot/wave.png`} alt="" draggable={false} />
           <span className="home-mascot-shadow" />
         </figure>

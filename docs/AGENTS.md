@@ -307,3 +307,7 @@ Green Oak Virtual Plant Lab คือห้องแล็บเสมือน�
 ### สถานะเพิ่มเติม 2026-12-25 — รวม Milestone G เข้า main
 - P58–P61 รวมเข้า `main` ในเครื่องแล้ว (fast-forward จาก `worktree-game-feel`); push แล้ว 2026-12-25 — เว็บจริงเป็น P61 (Pages deploy ผ่าน, Render health ok)
 - เครื่องอื่นที่ดึงไปต้อง `npm install` (เพิ่ม `@fontsource/mitr`)
+
+### สถานะเพิ่มเติม 2026-12-25 — P63 Home แบบเดิม
+- ผู้ใช้ชอบหน้า Home แบบเดิม (ป้ายเขียว + Play) มากกว่าแบบ P58 → คืนแล้ว เพิ่มปุ่มด่าน/เรื่องราว (SPEC § 4.53); **อย่าเปลี่ยนหน้าตา Home หรือ HUD โดยไม่ถาม**; tests 408/408
+- Prologue, การ์ดภารกิจ, แผนที่ด่าน คงสไตล์เกม (`.game-btn`)

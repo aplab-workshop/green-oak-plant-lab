@@ -90,10 +90,10 @@ export function LevelMap({ onDone }: { onDone: () => void }) {
       {playing && !resumable && level.unlocked && <p className="map-warn">รอบของด่าน {current?.slice(1) ?? ''} ที่เล่นค้างอยู่จะจบลง</p>}
       {resumable
         ? <div className="map-buttons">
-          <button type="button" className="home-btn home-btn-primary" onClick={onDone}>เล่นต่อ</button>
-          <button type="button" className="home-mini map-restart" disabled={busy} onClick={() => void start()}>เริ่มใหม่</button>
+          <button type="button" className="game-btn" onClick={onDone}>เล่นต่อ</button>
+          <button type="button" className="game-btn game-btn-alt" disabled={busy} onClick={() => void start()}>เริ่มใหม่</button>
         </div>
-        : <button type="button" className="home-btn home-btn-primary" disabled={!level.unlocked || busy} onClick={() => void start()}>
+        : <button type="button" className="game-btn" disabled={!level.unlocked || busy} onClick={() => void start()}>
           {level.unlocked ? `เริ่มด่าน ${no}` : `🔒 ผ่านด่าน ${Number(no) - 1} ก่อน`}
         </button>}
     </div>

@@ -1021,3 +1021,8 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 - `game/LevelMap.tsx` แทน `LevelSelect`; จุดที่เลือกดูเป็น State ในหน้าจอ ส่ง `selectLevel` + `startGame` เมื่อกดเริ่มเท่านั้น (Role Brief จึงไม่เด้งเพราะไม่ค้างที่ `ready`)
 - ข้อความอยู่ใน `briefText.ts` (`speech`, `pose`, `play`); `dial`/`device` ของแต่ละคู่ใช้ให้เทสต์ตรวจกับ `watchDials` และ `playerDevices` ของด่านจริง
 - `App.openLevels/closeLevels` หยุดเวลาแล้วเดินต่อเฉพาะรอบเดิมที่แผนที่เป็นคนหยุด — ถ้าผู้เล่นกด Pause เองจะยังหยุดอยู่
+
+### 11.66 Implementation Notes (P63 — Original Home Look)
+
+- CSS หน้า Home และหน้าต่าง Login กลับเป็นชุดก่อน P58; ปุ่มสไตล์เกมแยกเป็น `.game-btn` / `.game-btn-alt` ใช้ในการ์ดภารกิจและแผนที่ด่าน — แก้ `.home-btn` ไม่กระทบกัน
+- `HomeScreen` คง `homeGate`/`HomeTarget`/Prologue เดิม; ตัด `homeGreeting`

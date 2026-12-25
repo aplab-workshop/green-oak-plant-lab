@@ -52,7 +52,7 @@ export function RoleBriefDialog({ onAccept, onClose }: { onAccept: () => void; o
     <div className="brief-shell">
       <button type="button" className="brief-close" aria-label="ปิด" onClick={onClose}><X size={20} /></button>
       <RoleBrief />
-      <button type="button" autoFocus className="home-btn home-btn-primary brief-accept" onClick={onAccept}>รับภารกิจ</button>
+      <button type="button" autoFocus className="game-btn brief-accept" onClick={onAccept}>รับภารกิจ</button>
     </div>
     <img className="brief-mascot" src={`${import.meta.env.BASE_URL}mascot/point.webp`} alt="" draggable={false} />
   </dialog>;

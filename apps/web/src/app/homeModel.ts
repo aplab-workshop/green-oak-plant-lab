@@ -8,7 +8,3 @@ export function homeGate(status: AuthStatus): 'go' | 'login' | 'wait' {
   if (status === 'signedOut') return 'login';
   return status === 'checking' || status === 'error' ? 'wait' : 'go';
 }
-
-/** คำทักของ Mascot */
-export const homeGreeting = (resuming: boolean): string =>
-  resuming ? 'กลับมาแล้ว! ไปดูผักกันต่อ' : 'มาแล้วเหรอ ผักรออยู่เลย!';

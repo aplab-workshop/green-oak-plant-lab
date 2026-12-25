@@ -229,41 +229,42 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   --game-paper: #fffaf0;
 }
 
-/* ===== P58: หน้า Home — Overlay บนฉาก 3D (SPEC § 4.49) ===== */
-.home-screen { position: relative; height: 100%; min-height: 0; overflow: hidden; background: #dff3e4; color: var(--game-ink); font-family: var(--font-game); }
+/* ===== P52: หน้า Home / Main Menu — Overlay บนฉาก 3D (SPEC § 4.35) ===== */
+.home-screen { position: relative; height: 100%; overflow: hidden; background: #e5eee5; }
 .home-scene { position: absolute; inset: 0; pointer-events: none; }
-/* ไล่สีจากซ้ายให้เมนูอ่านง่าย โดยฉากฝั่งขวายังเห็นชัด */
-.home-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, #dff3e4f2 0%, #dff3e4b3 30%, #dff3e400 55%); }
-.home-menu { position: relative; display: flex; height: 100%; width: fit-content; flex-direction: column; justify-content: space-between; gap: 20px; padding: clamp(24px, 7vh, 64px) 0 clamp(60px, 9vh, 84px) 5vw; pointer-events: none; }
-.home-menu > * { pointer-events: auto; }
-.home-title { pointer-events: none; }
-.home-title h1 { font-size: clamp(56px, min(8.4vw, 17vh), 124px); font-weight: 700; line-height: 0.95; letter-spacing: 0.025em; color: white; -webkit-text-stroke: 0.13em var(--game-ink); paint-order: stroke fill; }
-.home-title h1 span { display: block; }
-.home-title h1 span + span { color: var(--game-sun); }
-.home-title p { display: inline-block; margin-top: 16px; border-radius: 12px; background: var(--game-ink); padding: 6px 18px; font-size: clamp(15px, 1.5vw, 20px); font-weight: 500; color: white; }
-.home-actions { display: flex; align-items: flex-end; gap: 26px; }
+/* ไล่ขาวจากซ้ายให้เมนูอ่านง่าย โดยฉากฝั่งขวายังเห็นชัด */
+.home-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #ffffffd9 0%, #ffffff8c 28%, #ffffff00 52%); }
+.home-menu { position: relative; display: flex; height: 100%; max-width: 620px; flex-direction: column; gap: 40px; padding: 56px 0 40px 64px; }
+.home-title { align-self: flex-start; border-radius: 22px; background: #1f6b3d; padding: 22px 30px 18px; color: white; box-shadow: 0 8px 0 #154d2b, 0 18px 36px #1f6b3d40; }
+.home-title h1 { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: 0.02em; white-space: nowrap; }
+.home-title p { margin-top: 12px; display: inline-block; border-radius: 999px; background: white; padding: 4px 14px; font-size: 15px; font-weight: 600; color: #1f6b3d; }
 .home-buttons { display: flex; width: 340px; flex-direction: column; gap: 18px; }
-.home-btn { display: flex; align-items: center; justify-content: center; gap: 12px; border: 4px solid var(--game-ink); border-radius: 22px; padding: 14px 24px; font-family: var(--font-game); font-size: 30px; font-weight: 600; box-shadow: 0 8px 0 var(--game-ink); transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease; }
-.home-btn-primary { background: var(--game-orange); color: white; }
-.home-btn-primary:hover:not(:disabled) { background: var(--game-orange-hover); }
-.home-btn:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 2px 0 var(--game-ink); }
-.home-minis { display: flex; gap: 12px; }
-.home-mini { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--game-ink); border-radius: 16px; background: var(--game-paper); padding: 10px 8px; font-size: 18px; font-weight: 500; box-shadow: 0 5px 0 var(--game-ink); transition: transform 90ms ease, box-shadow 90ms ease; }
-.home-mini > span { font-size: 22px; line-height: 1; }
-.home-mini:hover:not(:disabled) { background: white; }
-.home-mini:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--game-ink); }
-.home-mini:disabled { cursor: wait; background: #e6ebe4; color: #5b7065; }
-.home-btn:focus-visible, .home-mini:focus-visible { outline: 4px solid var(--game-sun); outline-offset: 3px; }
-.home-note { font-size: 13px; font-weight: 500; color: #7a4a00; }
+.home-btn { display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 16px; padding: 16px 24px; font-size: 26px; font-weight: 700; transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+.home-btn:focus-visible { outline: 3px solid #86efac; outline-offset: 3px; }
+.home-btn-primary { background: #22a35a; color: white; box-shadow: 0 6px 0 #17783f, 0 14px 28px #17783f40; }
+.home-btn-primary:hover { background: #26b864; transform: translateY(-2px); box-shadow: 0 8px 0 #17783f, 0 18px 32px #17783f52; }
+.home-btn-secondary { border: 2px solid #22a35a; background: white; color: #17783f; font-size: 22px; box-shadow: 0 5px 0 #bfe6cd, 0 12px 24px #17783f24; }
+.home-btn-secondary:hover { background: #f0fbf4; transform: translateY(-2px); box-shadow: 0 7px 0 #bfe6cd, 0 16px 28px #17783f33; }
+.home-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #17783f; }
+.home-note { font-size: 12px; font-weight: 600; color: #8a5a00; }
+@media (max-width: 699px) {
+  .home-shade { background: linear-gradient(180deg, #ffffffe6 0%, #ffffff99 45%, #ffffff00 70%); }
+  .home-menu { max-width: none; align-items: center; gap: 24px; padding: 28px 16px; }
+  .home-title { align-self: center; padding: 16px 20px 14px; text-align: center; }
+  .home-title h1 { font-size: 28px; }
+  .home-buttons { width: min(320px, 100%); }
+  .home-btn { font-size: 22px; padding: 13px 20px; }
+}
 
-/* Mascot ทักทาย (DOM + CSS ไม่ใช่วัตถุในฉาก 3D — SPEC § 4.37) */
-.home-mascot { position: relative; width: clamp(130px, 12.5vw, 180px); flex: none; margin: 0 0 -6px; }
-.home-mascot img { display: block; width: 100%; transform-origin: 50% 100%; animation: home-mascot-bob 2.4s ease-in-out infinite; user-select: none; }
-.home-mascot-shadow { position: absolute; left: 50%; bottom: -4px; width: 64%; height: 16px; margin-left: -32%; border-radius: 50%; background: #17382a40; animation: home-mascot-shadow 2.4s ease-in-out infinite; }
-.home-say { position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 230px; border: 3px solid var(--game-ink); border-radius: 16px; background: white; padding: 6px 14px; font-size: 16px; font-weight: 500; text-align: center; }
+/* ===== P54: Mascot ทักทายบนหน้า Home (SPEC § 4.37) ===== */
+.home-actions { display: flex; align-items: flex-end; gap: 28px; }
+.home-mascot { position: relative; width: 150px; flex: none; margin: 0 0 -6px; }
+.home-mascot img { display: block; width: 100%; transform-origin: 50% 100%; animation: home-mascot-bob 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px #17783f2e); user-select: none; }
+.home-mascot-shadow { position: absolute; left: 50%; bottom: -4px; width: 96px; height: 16px; margin-left: -48px; border-radius: 50%; background: #1f6b3d33; animation: home-mascot-shadow 2.4s ease-in-out infinite; }
 @keyframes home-mascot-bob {
   0%, 100% { transform: translateY(0) scale(1.02, 0.98); }
-  45%, 55% { transform: translateY(-12px) scale(0.99, 1.01); }
+  45% { transform: translateY(-12px) scale(0.99, 1.01); }
+  55% { transform: translateY(-12px) scale(0.99, 1.01); }
 }
 @keyframes home-mascot-shadow {
   0%, 100% { transform: scaleX(1); opacity: 1; }
@@ -273,16 +274,22 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   .home-mascot img, .home-mascot-shadow { animation: none; }
 }
 @media (max-width: 699px) {
-  .home-shade { background: linear-gradient(180deg, #dff3e4e6 0%, #dff3e400 34%, #dff3e400 58%, #dff3e4e6 78%); }
-  .home-menu { width: 100%; padding: 68px 20px 62px; }
-  .home-title { text-align: center; }
-  .home-title h1 { font-size: clamp(52px, 19vw, 84px); }
-  .home-actions { flex-direction: column-reverse; align-items: center; gap: 16px; }
-  .home-buttons { width: min(340px, 100%); }
-  .home-mini { gap: 5px; padding: 10px 4px; font-size: 16px; }
-  .home-mascot { width: 92px; margin-left: -190px; }
-  .home-say { display: none; }
+  .home-actions { width: min(320px, 100%); }
+  .home-mascot { display: none; }
 }
+
+/* P63 (SPEC § 4.53): ด่าน + เรื่องราว ในแถวเดียว สไตล์ปุ่มรองเดิม */
+.home-pair { display: flex; gap: 14px; }
+.home-pair .home-btn { flex: 1; gap: 9px; padding-inline: 8px; }
+
+/* ปุ่มสไตล์เกม — ใช้ในการ์ดภารกิจและแผนที่ด่าน (แยกจากปุ่มหน้า Home) */
+.game-btn { display: flex; align-items: center; justify-content: center; gap: 12px; border: 4px solid var(--game-ink); border-radius: 22px; background: var(--game-orange); padding: 14px 24px; font-family: var(--font-game); font-size: 30px; font-weight: 600; color: white; box-shadow: 0 8px 0 var(--game-ink); transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease; }
+.game-btn:hover:not(:disabled) { background: var(--game-orange-hover); }
+.game-btn:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 2px 0 var(--game-ink); }
+.game-btn-alt { border-width: 3px; border-radius: 16px; background: var(--game-paper); font-size: 18px; font-weight: 500; color: var(--game-ink); box-shadow: 0 5px 0 var(--game-ink); }
+.game-btn-alt:hover:not(:disabled) { background: white; }
+.game-btn:disabled { cursor: wait; }
+.game-btn:focus-visible { outline: 4px solid var(--game-sun); outline-offset: 3px; }
 
 /* ===== P59: Prologue — กล่องคำพูดบนฉาก (SPEC § 4.50) ===== */
 .prologue { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: linear-gradient(#0d241ab3, #0d241a66 45%, #0d241ae6); color: var(--game-ink); font-family: var(--font-game); cursor: pointer; }
@@ -370,12 +377,11 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
 .map-best { margin-top: 4px; font-size: 14px; font-weight: 500; color: #075985; }
 .map-free { margin-top: 10px; font-size: 13px; color: #5c7567; }
 .map-actions { position: sticky; bottom: 0; margin: 0 -22px; background: linear-gradient(transparent, white 12px); padding: 16px 22px 20px; }
-.home-screen .map-actions { background: linear-gradient(transparent, var(--game-paper) 12px); }
-.map-actions .home-btn { width: 100%; padding: 8px 20px; font-size: 24px; }
-.map-actions .home-btn:disabled { cursor: not-allowed; background: #5c7567; filter: none; }
+.map-actions .game-btn { width: 100%; padding: 8px 20px; font-size: 24px; }
+.map-actions .game-btn:disabled { cursor: not-allowed; background: #5c7567; filter: none; }
 .map-buttons { display: flex; gap: 12px; }
-.map-buttons .home-btn { flex: 2; }
-.map-buttons .map-restart { flex: 1; }
+.map-buttons .game-btn { flex: 2; }
+.map-buttons .game-btn-alt { flex: 1; font-size: 18px; }
 .map-warn, .map-error { margin-bottom: 6px; text-align: center; font-size: 14px; color: #9a3412; }
 @media (max-width: 699px) {
   .level-map { padding: 12px 14px 0; }
@@ -392,34 +398,30 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   .map-actions { margin: 0 -14px; padding: 14px 14px 18px; }
 }
 
-/* หน้าต่างที่เปิดจาก Home ใช้ชุดสไตล์เดียวกัน (Dialog อยู่ใน .home-screen จึงได้ฟอนต์ตาม) */
-.home-screen .detail-dialog, .auth-dialog { border: 4px solid var(--game-ink); background: var(--game-paper); }
-.home-screen .detail-shell { max-height: calc(100dvh - 40px); }
-.home-screen .detail-dialog::backdrop, .auth-dialog::backdrop { background: #0d241ab8; backdrop-filter: none; }
-
 /* W2 (SPEC § 4.39): บัญชีผู้เล่นบนหน้า Home + Modal เข้าสู่ระบบ/สมัคร */
-.home-btn:disabled { cursor: wait; filter: saturate(0.45) brightness(1.08); }
+.home-btn:disabled { cursor: wait; opacity: 0.75; transform: none; }
 .home-account { position: absolute; top: 18px; right: 18px; z-index: 2; display: flex; white-space: nowrap; align-items: center; gap: 6px; border-radius: 999px; background: #ffffffe6; padding: 5px 6px 5px 14px; box-shadow: 0 6px 18px #17783f26; }
 .home-account-name { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #17783f; }
 .home-account-logout { display: flex; align-items: center; gap: 4px; border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 600; color: #475569; }
 .home-account-logout:hover { background: #f1f5f9; color: #b91c1c; }
 .home-auth-error { border-radius: 12px; background: #fff7ed; padding: 8px 12px; font-size: 13px; color: #9a3412; }
-.auth-dialog { margin: auto; padding: 0; width: min(420px, calc(100vw - 24px)); border-radius: 26px; }
+.auth-dialog { margin: auto; padding: 0; width: min(420px, calc(100vw - 24px)); border: 0; border-radius: 22px; background: white; box-shadow: 0 24px 80px #0003; }
+.auth-dialog::backdrop { background: #112f2b66; backdrop-filter: blur(3px); }
 .auth-shell { display: flex; flex-direction: column; }
 .auth-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #f1f5f9; padding: 12px 12px 12px 16px; }
 .auth-tabs { display: flex; gap: 4px; border-radius: 999px; background: #f1f5f9; padding: 4px; }
 .auth-tab { border-radius: 999px; padding: 6px 16px; font-weight: 700; color: #64748b; }
-.auth-tab[aria-selected='true'] { background: white; color: var(--game-leaf-dark); box-shadow: 0 2px 6px #0f172a1a; }
+.auth-tab[aria-selected='true'] { background: white; color: #17783f; box-shadow: 0 2px 6px #0f172a1a; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 22px; }
 .auth-field { display: flex; flex-direction: column; gap: 4px; }
 .auth-field span { font-size: 14px; font-weight: 700; color: #334155; }
-.auth-field input { border: 2px solid #a9bdb2; background: white; border-radius: 12px; padding: 9px 12px; font-size: 16px; }
-.auth-field input:focus { border-color: var(--game-leaf); outline: none; }
+.auth-field input { border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; font-size: 16px; }
+.auth-field input:focus { border-color: #22a35a; outline: none; }
 .auth-field small { font-size: 12px; color: #94a3b8; }
 .auth-error { border-radius: 12px; background: #fef2f2; padding: 8px 12px; font-size: 14px; color: #b91c1c; }
-.auth-submit { margin-top: 4px; font-size: 21px; padding: 10px 20px; box-shadow: 0 6px 0 var(--game-ink); }
+.auth-submit { margin-top: 4px; font-size: 20px; padding: 12px 20px; }
 @media (max-width: 699px) {
-  .home-account { top: 12px; right: 12px; }
+  .home-account { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); }
 }
 
 /* W8b (SPEC § 4.45): ลิงก์หน้าครูบนหน้า Home */
@@ -427,7 +429,7 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
 .home-admin-link:hover { background: white; color: #17783f; }
 .home-admin-link:focus-visible { outline: 3px solid #86efac; outline-offset: 2px; }
 @media (max-width: 699px) {
-  .home-admin-link { left: 50%; bottom: 14px; transform: translateX(-50%); }
+  .home-admin-link { left: 12px; bottom: 64px; }
 }
 
 /* P55 (SPEC § 4.46): ปุ่มกลับหน้า Home ในหน้าเกม */
