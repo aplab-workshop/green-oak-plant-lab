@@ -158,11 +158,6 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
 .helper-warn { background: #fffbebf2; color: #92400e; }
 .helper-danger { background: #fff1f2f2; color: #9f1239; }
 
-.level-card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 2px solid #e2e8f0; border-radius: 16px; background: white; padding: 14px; text-align: left; }
-.level-card:hover:not(:disabled) { border-color: #34d399; background: #f0fdf4; }
-.level-card:disabled { cursor: not-allowed; opacity: 0.55; }
-.level-current { border-color: #059669; }
-
 @media (max-width: 900px) {
   .helper-bubble { bottom: 106px; font-size: 12px; }
 }
@@ -345,8 +340,61 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   .brief-accept { width: calc(100% - 36px); margin: 12px 18px 24px; }
 }
 
+/* ===== P61: แผนที่ด่าน (SPEC § 4.52) ===== */
+.level-map { padding: 16px 22px 0; color: var(--game-ink); font-family: var(--font-game); }
+.map-note { margin-bottom: 12px; border-radius: 10px; background: #fff3cd; padding: 5px 12px; font-size: 13px; }
+.map-path { display: grid; grid-template-columns: repeat(4, 1fr); }
+.map-path li { position: relative; }
+.map-path li + li::before { content: ''; position: absolute; top: 33px; right: calc(50% + 36px); left: calc(-50% + 36px); border-top: 5px dotted #9ccbaa; }
+.map-node { position: relative; display: flex; width: 100%; flex-direction: column; align-items: center; border-radius: 16px; padding: 2px 2px 6px; text-align: center; line-height: 1.3; }
+.map-dot { display: grid; width: 64px; height: 64px; place-items: center; border: 4px solid var(--game-ink); border-radius: 50%; background: white; font-size: 29px; }
+.map-node:hover .map-dot { background: #dff3e4; }
+.map-node[aria-pressed='true'] .map-dot { background: var(--game-sun); box-shadow: 0 4px 0 var(--game-ink); }
+.map-locked .map-dot { border-color: #7d9487; background: #e6ebe4; }
+.map-no { margin-top: 7px; font-size: 17px; font-weight: 600; }
+.map-node[aria-pressed='true'] .map-no { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.map-rank { font-size: 14px; }
+.map-stars { font-size: 17px; letter-spacing: 1px; color: #b45309; }
+.map-detail { margin-top: 8px; border-top: 3px dotted #9ccbaa; padding-top: 14px; }
+.map-detail .brief-goals { margin: 14px 0; }
+.map-intro { display: flex; align-items: center; gap: 18px; }
+.map-intro img { width: 118px; height: 132px; flex: none; object-fit: contain; }
+.map-title { margin-top: 6px; font-size: 25px; font-weight: 600; line-height: 1.3; }
+.map-speech { font-size: 17px; line-height: 1.5; }
+.map-how { margin-bottom: 6px; font-size: 19px; font-weight: 600; }
+.map-play { display: flex; flex-direction: column; gap: 7px; }
+.map-play li { display: grid; grid-template-columns: 34px 5fr 7fr; align-items: center; border-radius: 13px; background: #dff3e4; padding-left: 10px; font-size: 16px; }
+.map-play-icon { font-size: 21px; }
+.map-see { padding: 7px 10px 7px 4px; }
+.map-act { align-self: stretch; display: flex; align-items: center; border-radius: 13px; background: var(--game-leaf-dark); padding: 7px 14px; font-weight: 500; color: white; }
+.map-best { margin-top: 4px; font-size: 14px; font-weight: 500; color: #075985; }
+.map-free { margin-top: 10px; font-size: 13px; color: #5c7567; }
+.map-actions { position: sticky; bottom: 0; margin: 0 -22px; background: linear-gradient(transparent, white 12px); padding: 16px 22px 20px; }
+.home-screen .map-actions { background: linear-gradient(transparent, var(--game-paper) 12px); }
+.map-actions .home-btn { width: 100%; padding: 8px 20px; font-size: 24px; }
+.map-actions .home-btn:disabled { cursor: not-allowed; background: #5c7567; filter: none; }
+.map-buttons { display: flex; gap: 12px; }
+.map-buttons .home-btn { flex: 2; }
+.map-buttons .map-restart { flex: 1; }
+.map-warn, .map-error { margin-bottom: 6px; text-align: center; font-size: 14px; color: #9a3412; }
+@media (max-width: 699px) {
+  .level-map { padding: 12px 14px 0; }
+  .map-path li + li::before { top: 26px; right: calc(50% + 28px); left: calc(-50% + 28px); }
+  .map-dot { width: 52px; height: 52px; font-size: 23px; }
+  .map-no { font-size: 15px; }
+  .map-rank { font-size: 12px; }
+  .map-intro { gap: 10px; }
+  .map-intro img { width: 78px; height: 100px; }
+  .map-title { font-size: 21px; }
+  .map-speech { font-size: 15px; }
+  .map-play li { grid-template-columns: 34px 1fr; padding-top: 4px; font-size: 15px; }
+  .map-act { grid-column: 1 / -1; margin-left: -10px; }
+  .map-actions { margin: 0 -14px; padding: 14px 14px 18px; }
+}
+
 /* หน้าต่างที่เปิดจาก Home ใช้ชุดสไตล์เดียวกัน (Dialog อยู่ใน .home-screen จึงได้ฟอนต์ตาม) */
 .home-screen .detail-dialog, .auth-dialog { border: 4px solid var(--game-ink); background: var(--game-paper); }
+.home-screen .detail-shell { max-height: calc(100dvh - 40px); }
 .home-screen .detail-dialog::backdrop, .auth-dialog::backdrop { background: #0d241ab8; backdrop-filter: none; }
 
 /* W2 (SPEC § 4.39): บัญชีผู้เล่นบนหน้า Home + Modal เข้าสู่ระบบ/สมัคร */

@@ -1,8 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import type { LevelInfo } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { DEVICE_ICON, DEVICE_NAME } from './deviceLabels';
 import { ROLE_BRIEF } from './briefText';
+
+/** เป้า/เวลา/อุปกรณ์ จาก Server — ใช้ร่วมกับแผนที่ด่าน (P61) */
+export function LevelGoals({ level }: { level: LevelInfo }) {
+  return <dl className="brief-goals">
+    <div><dt>ให้ผักทุกต้นหนักถึง</dt><dd>{level.targetG} g</dd></div>
+    <div><dt>ภายใน</dt><dd>{level.timeLimitDays} วัน</dd></div>
+    <div><dt>อุปกรณ์ที่เธอคุม</dt><dd className="brief-devices">
+      {level.playerDevices.map((d) => <span key={d} role="img" aria-label={DEVICE_NAME[d]} title={DEVICE_NAME[d]}>{DEVICE_ICON[d]}</span>)}
+    </dd></div>
+  </dl>;
+}
+
+export function StarRule({ level }: { level: LevelInfo }) {
+  return <p className="brief-stars">⭐⭐⭐ ไม่มีผักตาย สุขภาพเฉลี่ย 85% ขึ้นไป ใช้ไฟไม่เกิน {level.energyBudgetKWh} kWh</p>;
+}
 
 /** เนื้อหาการ์ดภารกิจของด่านปัจจุบัน (P60 / SPEC § 4.51) */
 export function RoleBrief() {
@@ -17,15 +33,9 @@ export function RoleBrief() {
     <span className="brief-rank">{text.rank}</span>
     <h2 className="brief-title">ด่าน {level.id.slice(1)}: {level.title}</h2>
     <p className="brief-story">{text.story}</p>
-    <dl className="brief-goals">
-      <div><dt>ให้ผักทุกต้นหนักถึง</dt><dd>{level.targetG} g</dd></div>
-      <div><dt>ภายใน</dt><dd>{level.timeLimitDays} วัน</dd></div>
-      <div><dt>อุปกรณ์ที่เธอคุม</dt><dd className="brief-devices">
-        {level.playerDevices.map((d) => <span key={d} role="img" aria-label={DEVICE_NAME[d]} title={DEVICE_NAME[d]}>{DEVICE_ICON[d]}</span>)}
-      </dd></div>
-    </dl>
+    <LevelGoals level={level} />
     <ul className="brief-todo">{text.todo.map(([icon, t]) => <li key={t}><span aria-hidden>{icon}</span> {t}</li>)}</ul>
-    <p className="brief-stars">⭐⭐⭐ ไม่มีผักตาย สุขภาพเฉลี่ย 85% ขึ้นไป ใช้ไฟไม่เกิน {level.energyBudgetKWh} kWh</p>
+    <StarRule level={level} />
   </div>;
 }
 

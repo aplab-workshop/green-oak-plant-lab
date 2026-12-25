@@ -11,7 +11,8 @@ import { EventLog } from '../dashboard/EventLog';
 import { LossStoryView } from '../dashboard/LossStoryView';
 import { AutoPauseBanner, AutoPauseToggle, ChallengeCard, WaterAlertBanner } from '../dashboard/ChallengeCard';
 import { PlantView } from '../scene/PlantView';
-import { LevelSelect as LevelSelectScreen, WinScreen } from '../game/LevelScreens';
+import { LevelMap } from '../game/LevelMap';
+import { WinScreen } from '../game/LevelScreens';
 import { HelperBubble } from '../game/HelperBubble';
 import { RoleBrief, RoleBriefDialog } from '../game/RoleBrief';
 import { LevelWatch } from '../game/LevelWatch';
@@ -88,6 +89,21 @@ export function App() {
   // Role Brief เด้งครั้งเดียวต่อรอบตอนรอเริ่ม (ready) — P60 / SPEC § 4.51
   const [seenBrief, setSeenBrief] = useState('');
   const [showLevels, setShowLevels] = useState(false);
+  // P61: เปิดแผนที่ระหว่างเล่น = หยุดเวลาไว้ให้อ่าน แล้วเดินต่อเมื่อปิด (เฉพาะรอบเดิมที่แผนที่เป็นคนหยุด)
+  const mapPause = useRef<{ round: string; done: Promise<boolean> } | null>(null);
+  const openLevels = () => {
+    if (game?.status === 'playing' && !snap?.paused) mapPause.current = { round, done: sendCommand({ type: 'pause' }) };
+    setShowLevels(true);
+  };
+  const closeLevels = () => {
+    setShowLevels(false);
+    const held = mapPause.current;
+    mapPause.current = null;
+    void held?.done.then((ok) => {
+      const now = useLabStore.getState().snapshot;
+      if (ok && now?.paused && now.game.status === 'playing' && `${now.labId}:${now.runId}` === held.round) void sendCommand({ type: 'resume' });
+    });
+  };
   const showBrief = game?.status === 'ready' && seenBrief !== round && !showLoss && !showLevels;
   // P24b: Layout P19 ทุกโหมด + การ์ดเลือกด่าน/หน้าผ่านด่าน/ข้อความผู้ช่วย
   const [seenWin, setSeenWin] = useState('');
@@ -169,7 +185,7 @@ export function App() {
           {guest && <span className="game-user game-user-guest" title="ไม่ได้ Login — ไม่บันทึกคะแนน/Log">👤 ผู้เยี่ยมชม · ไม่บันทึก</span>}
           <div><span className="text-xs font-semibold tracking-[0.15em] text-emerald-700">GREEN OAK GARDEN</span><p className="text-xs text-slate-500">ดูแลสวนของคุณให้เติบโต</p></div>
         </div>
-        <div className="flex flex-wrap items-center gap-3"><LevelButton onOpen={() => setShowLevels(true)} /><AutoPauseToggle /><SimControls /></div>
+        <div className="flex flex-wrap items-center gap-3"><LevelButton onOpen={openLevels} /><AutoPauseToggle /><SimControls /></div>
       </div>
       <div className="garden-stage">
         <div className="scene-window"><PlantView /></div>
@@ -199,8 +215,8 @@ export function App() {
       {error && <p role="alert" className="bg-rose-50 px-4 py-2 text-sm text-rose-700">{error}</p>}
       <footer className="px-3 py-1 text-[10px] text-slate-500">Educational Simulation — แบบจำลองเพื่อการเรียนการสอน ไม่ใช่โมเดลทำนายชีววิทยาที่ผ่านการตรวจสอบความแม่นยำ</footer>
     </main>
-    {showLevels && <DetailDialog title="🗺️ เลือกด่าน" close={() => setShowLevels(false)}>
-      <LevelSelectScreen onDone={() => setShowLevels(false)} />
+    {showLevels && <DetailDialog title="🗺️ แผนที่ด่าน" close={closeLevels}>
+      <LevelMap onDone={closeLevels} />
     </DetailDialog>}
     {showWin && !detail && <DetailDialog title="🎉 ผ่านด่าน" close={() => setSeenWin(round)}>
       <WinScreen onLevels={() => { setSeenWin(round); setShowLevels(true); }} onClose={() => setSeenWin(round)} />

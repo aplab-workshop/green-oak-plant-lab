@@ -5,7 +5,7 @@ import { DEMO } from '../demo/mode';
 import { initAuth, logout, useAuthStore } from '../store/authStore';
 import { AuthDialog } from './AuthDialog';
 import { LeaderboardPanel } from '../game/Leaderboard';
-import { LevelSelect } from '../game/LevelScreens';
+import { LevelMap } from '../game/LevelMap';
 import { useLabStore } from '../store/labStore';
 import { DetailDialog } from './DetailDialog';
 import { homeGate, homeGreeting, type HomeTarget } from './homeModel';
@@ -120,8 +120,8 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
       </a>
     )}
     {story && <PrologueScreen onDone={storyDone} />}
-    {levels && <DetailDialog title="🗺️ เลือกด่าน" close={() => setLevels(false)}>
-      <LevelSelect onDone={onPlay} />
+    {levels && <DetailDialog title="🗺️ แผนที่ด่าน" close={() => setLevels(false)}>
+      <LevelMap onDone={onPlay} />
     </DetailDialog>}
     {board && <DetailDialog title="🏆 ตารางอันดับ" close={() => setBoard(false)}>
       <LeaderboardPanel />

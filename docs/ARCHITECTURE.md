@@ -1015,3 +1015,9 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 - `game/briefText.ts` ข้อความต่อด่าน (เทสต์บังคับ ≤ 3 ข้อ, ไม่มีตัวเลข, ไม่พูดถึงอุปกรณ์ที่ด่านล็อก); `game/RoleBrief.tsx` = การ์ด + `RoleBriefDialog`; ตัวเลขจาก `snapshot.level`
 - ลบ `dashboard/GuidePanel.tsx`, `guideContent.ts` และ `PLAYER_DEVICE_KEY`; ไอคอน/ชื่ออุปกรณ์ย้ายไป `game/deviceLabels.ts`; `deviceRationale.ts` เหลือใช้ในการ์ดอุปกรณ์ของฉาก
 - Dock ภารกิจ = `<RoleBrief />` (เมื่ออยู่ในด่าน) + `ScenarioPanel` เดิม
+
+### 11.65 Implementation Notes (P61 — Level Map)
+
+- `game/LevelMap.tsx` แทน `LevelSelect`; จุดที่เลือกดูเป็น State ในหน้าจอ ส่ง `selectLevel` + `startGame` เมื่อกดเริ่มเท่านั้น (Role Brief จึงไม่เด้งเพราะไม่ค้างที่ `ready`)
+- ข้อความอยู่ใน `briefText.ts` (`speech`, `pose`, `play`); `dial`/`device` ของแต่ละคู่ใช้ให้เทสต์ตรวจกับ `watchDials` และ `playerDevices` ของด่านจริง
+- `App.openLevels/closeLevels` หยุดเวลาแล้วเดินต่อเฉพาะรอบเดิมที่แผนที่เป็นคนหยุด — ถ้าผู้เล่นกด Pause เองจะยังหยุดอยู่

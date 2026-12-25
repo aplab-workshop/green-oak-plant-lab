@@ -1,66 +1,10 @@
-import { useEffect, useState } from 'react';
-import { SCORE_REJECT_TEXT, type HistorySample, type LabSnapshot, type LevelId } from '@gol/shared';
+import { useState } from 'react';
+import { SCORE_REJECT_TEXT, type HistorySample, type LabSnapshot } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { useAuthStore } from '../store/authStore';
-import { refreshMyScores, useScoreStore } from '../store/scoreStore';
-import { LeaderboardPanel, myBestText } from './Leaderboard';
-import { DEMO } from '../demo/mode';
-import { DEVICE_ICON } from './deviceLabels';
+import { useScoreStore } from '../store/scoreStore';
+import { LeaderboardPanel } from './Leaderboard';
 import { sendCommand } from '../store/api';
-
-/** ไอคอนการ์ดด่าน (ข้อมูลเป้า/เวลา/งบ/อุปกรณ์มาจาก Server ใน snapshot.levels) */
-const LEVEL_ICON: Record<LevelId, string> = { L1: '🌱', L2: '🧪', L3: '🔥', L4: '🏆' };
-
-/** หน้าเลือกด่าน: การ์ด 4 ใบ + Free Play (P57: ยังกดไม่ได้) */
-export function LevelSelect({ onDone }: { onDone: () => void }) {
-  const levels = useLabStore((s) => s.snapshot?.levels);
-  const current = useLabStore((s) => s.snapshot?.level?.id ?? 'free');
-  const devUnlockAll = useLabStore((s) => s.snapshot?.devUnlockAll ?? false);
-  // W6: คะแนนดีที่สุดของฉันจาก Server (เมื่อ Login)
-  const signedIn = useAuthStore((s) => s.status === 'signedIn');
-  const myScores = useScoreStore((s) => s.myScores);
-  useEffect(() => {
-    if (signedIn) void refreshMyScores();
-  }, [signedIn]);
-  const choose = async (levelId: LevelId | 'free') => {
-    if (await sendCommand({ type: 'selectLevel', levelId })) onDone();
-  };
-  if (!levels) return <p className="p-6">กำลังรอข้อมูลด่าน…</p>;
-  return (
-    <div className="grid gap-3 p-5 sm:grid-cols-2">
-      {devUnlockAll && (
-        <p role="note" className="rounded-md bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 sm:col-span-2">
-          {DEMO ? '🧪 Demo: ปลดล็อกทุกด่าน — Simulation รันในเบราว์เซอร์นี้ รีเฟรชหน้าแล้วเริ่มใหม่' : '🔓 โหมดผู้พัฒนา: ปลดล็อกทุกด่าน (npm run dev — ห้องเรียนใช้ npm run serve จะล็อกตามปกติ)'}
-        </p>
-      )}
-      {levels.map((l) => {
-        return (
-          <button
-            key={l.id}
-            type="button"
-            disabled={!l.unlocked}
-            onClick={() => void choose(l.id)}
-            className={`level-card ${current === l.id ? 'level-current' : ''}`}
-          >
-            <span className="text-3xl">{l.unlocked ? LEVEL_ICON[l.id] : '🔒'}</span>
-            <span className="block text-base font-bold text-slate-800">ด่าน {l.id.slice(1)}: {l.title}</span>
-            <span className="block text-xs text-slate-600">{l.description}</span>
-            <span className="block text-xs text-slate-600">เป้า {l.targetG} g · {l.timeLimitDays} วัน · งบไฟ {l.energyBudgetKWh} kWh</span>
-            <span className="block text-sm" aria-label="อุปกรณ์ที่คุม">{l.playerDevices.map((d) => DEVICE_ICON[d]).join(' ')}</span>
-            <span className="mt-1 block text-lg">{l.unlocked ? '⭐'.repeat(l.bestStars) + '☆'.repeat(3 - l.bestStars) : 'ผ่านด่านก่อนหน้าเพื่อปลดล็อก'}</span>
-            {signedIn && myScores && <span className="block text-xs font-semibold text-sky-800">{myBestText(myScores.find((m) => m.levelId === l.id))}</span>}
-          </button>
-        );
-      })}
-      {/* P57 (SPEC § 4.48): Free Play ยังไม่เปิด — กดไม่ได้ กันผู้เล่นเข้าใจผิด */}
-      <button type="button" disabled className={`level-card sm:col-span-2 ${current === 'free' ? 'level-current' : ''}`}>
-        <span className="text-2xl">🧑‍🔬</span>
-        <span className="block text-base font-bold text-slate-800">Free Play — ฝึกเขียน Ladder / ทดลองอิสระ</span>
-        <span className="block text-xs font-semibold text-amber-700">🚧 เร็ว ๆ นี้ — ยังไม่เปิดให้เล่น</span>
-      </button>
-    </div>
-  );
-}
 
 /** โตเฉลี่ย +g ต่อต้นจาก History จุดแรกของรอบ */
 export function averageGain(s: LabSnapshot, history: readonly HistorySample[]): number | null {

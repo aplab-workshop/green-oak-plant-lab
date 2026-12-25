@@ -298,3 +298,8 @@ Green Oak Virtual Plant Lab คือห้องแล็บเสมือน�
 - เสร็จและ commit ใน Branch `worktree-game-feel` (ยังไม่รวมเข้า main/ไม่ push): Prologue 4 ประโยคครั้งแรก + ปุ่มเรื่องราว (SPEC § 4.50); การ์ดภารกิจแทน Briefing และ**ลบคู่มือในเกมแล้ว** (SPEC § 4.51); tests 407/407
 - เพิ่มด่าน/แก้ด่าน → แก้ `game/briefText.ts` ด้วย (ห้ามมีตัวเลขในข้อความ); ทดสอบ Prologue ซ้ำให้ลบ localStorage `gol.prologue.v1`
 - ถัดไป P61 แผนที่ด่าน + หน้าผ่านด่าน/แพ้ — รอผู้ใช้ตรวจรับ P59–P60
+
+### สถานะเพิ่มเติม 2026-12-25 — P61 แผนที่ด่าน
+- เสร็จและ commit ใน Branch `worktree-game-feel` (ยังไม่รวมเข้า main/ไม่ push): `game/LevelMap.tsx` แทนการ์ดเลือกด่าน (SPEC § 4.52); tests 409/409
+- ผู้ใช้สั่ง**ไม่ทำหน้าชนะ/แพ้ใหม่** — คงแบบเดิม; เพิ่ม/แก้ด่านให้แก้ `speech`/`play` ใน `game/briefText.ts` ด้วย
+- Milestone G ครบ (P58–P61) — รอผู้ใช้ตรวจรับและตัดสินใจรวมเข้า main

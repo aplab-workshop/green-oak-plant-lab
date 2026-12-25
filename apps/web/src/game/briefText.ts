@@ -1,7 +1,17 @@
-import type { LevelId } from '@gol/shared';
+import type { LevelId, PlayerDevice } from '@gol/shared';
+import type { WatchDial } from './watchModel';
+
+/** วิธีเล่น 1 คู่ (P61): เห็นอะไร → ทำอะไร; dial/device ให้เทสต์ตรวจว่ามีจริงในด่าน */
+export interface PlayStep {
+  icon: string;
+  see: string;
+  act: string;
+  dial?: WatchDial['key'];
+  device?: PlayerDevice;
+}
 
 /**
- * ข้อความ Role Brief ต่อด่าน (P60 / SPEC § 4.51)
+ * ข้อความ Role Brief (P60 / SPEC § 4.51) และแผนที่ด่าน (P61 / SPEC § 4.52) ต่อด่าน
  * ห้ามใส่ตัวเลข — เป้า/เวลา/งบไฟมาจาก Server และช่วงที่ดีดูจากแถบเขียวบนหน้าปัด
  */
 export interface RoleBriefText {
@@ -10,6 +20,11 @@ export interface RoleBriefText {
   story: string;
   /** [ไอคอน, สิ่งที่ต้องทำ] ไม่เกิน 3 ข้อ */
   todo: readonly (readonly [string, string])[];
+  /** AP พูดกับผู้เล่นบนแผนที่ */
+  speech: string;
+  /** ท่า Mascot ใน public/mascot */
+  pose: string;
+  play: readonly PlayStep[];
 }
 
 export const ROLE_BRIEF: Record<LevelId, RoleBriefText> = {
@@ -21,6 +36,13 @@ export const ROLE_BRIEF: Record<LevelId, RoleBriefText> = {
       ['💡', 'แดดอ่อนเปิดไฟ แดดแรงหรี่ลง กลางคืนปิด'],
       ['👀', 'ระวัง AP แอบมาเตะถังให้รั่ว'],
     ],
+    speech: 'วันแรกของเธอ! ต้นกล้ายังเล็ก ถังก็ยังแห้ง ถ้าเธอไม่เติมน้ำ ก็ไม่มีใครเติมให้พวกเขา',
+    pose: 'wave.png',
+    play: [
+      { icon: '💧', see: 'เข็มระดับน้ำต่ำกว่าแถบเขียว', act: 'กด "เติมน้ำ" จนเข้าแถบเขียว แล้วหยุดก่อนล้น', dial: 'water', device: 'refillPump' },
+      { icon: '☀️', see: 'เข็มแสงต่ำตอนกลางวัน', act: 'เลื่อนไฟ LED ขึ้น พอแดดแรงค่อยหรี่ลง', dial: 'ppfd', device: 'led' },
+      { icon: '🌙', see: 'ฟ้ามืด ผักเริ่มหลับ', act: 'เลื่อนไฟ LED ลงจนสุด ให้ผักได้พัก', dial: 'lightLoad', device: 'led' },
+    ],
   },
   L2: {
     rank: 'นักปรุงปุ๋ย',
@@ -29,6 +51,13 @@ export const ROLE_BRIEF: Record<LevelId, RoleBriefText> = {
       ['🧪', 'ใส่ปุ๋ยทีละครั้ง จนเข็ม EC เข้าแถบเขียว'],
       ['🚰', 'เติมน้ำแล้วปุ๋ยจางลง เช็ก EC ซ้ำทุกครั้ง'],
       ['⚡', 'AP อาจเตะถังหรือดับไฟ เตรียมน้ำกับปุ๋ยให้พอ'],
+    ],
+    speech: 'ผักโตขึ้นก็หิวเก่งขึ้น แต่น้ำในถังแทบไม่มีปุ๋ย มื้อนี้อร่อยหรือไม่อยู่ที่มือเธอแล้ว',
+    pose: 'thumb.webp',
+    play: [
+      { icon: '🧪', see: 'เข็ม EC ต่ำกว่าแถบเขียว', act: 'กด "ใส่ปุ๋ย" ทีละครั้ง รอเข็มขยับก่อนกดซ้ำ', dial: 'ec', device: 'nutrient' },
+      { icon: '💧', see: 'น้ำลดเร็วเพราะถังรั่ว', act: 'กด "เติมน้ำ" แล้วเช็ก EC อีกรอบ เพราะปุ๋ยจางลง', dial: 'water', device: 'refillPump' },
+      { icon: '⚡', see: 'AP ดับไฟ อุปกรณ์หยุดหมด', act: 'รอไฟกลับมา แล้วไล่ดูหน้าปัดทีละอัน' },
     ],
   },
   L3: {
@@ -39,6 +68,13 @@ export const ROLE_BRIEF: Record<LevelId, RoleBriefText> = {
       ['🌫️', 'อากาศแห้งเปิดหมอก ชื้นจัดปิดหมอก'],
       ['🚰', 'น้ำ แสง และปุ๋ย ยังต้องดูเหมือนเดิม'],
     ],
+    speech: 'คราวนี้ฉันจะพาคลื่นความร้อนมาด้วย! เธอมองอากาศไม่เห็น แต่ผักรู้สึกได้ ปกป้องพวกเขาให้ได้นะ',
+    pose: 'dash.webp',
+    play: [
+      { icon: '🌡️', see: 'เข็มอุณหภูมิสูงกว่าแถบเขียว', act: 'เร่งพัดลมขึ้น พอเย็นแล้วค่อยหรี่ลง', dial: 'temp', device: 'fan' },
+      { icon: '💨', see: 'หน้าปัดอากาศขึ้นว่าแห้ง', act: 'เปิดเครื่องทำหมอก (Humidifier) ชื้นพอแล้วปิด', dial: 'air', device: 'humidifier' },
+      { icon: '🔥', see: 'ร้อนและแห้งพร้อมกัน', act: 'ใช้พัดลมคู่กับหมอก เพราะพัดลมยิ่งแรงยิ่งแห้ง', dial: 'temp', device: 'humidifier' },
+    ],
   },
   L4: {
     rank: 'หัวหน้าเรือนกระจก',
@@ -47,6 +83,13 @@ export const ROLE_BRIEF: Record<LevelId, RoleBriefText> = {
       ['🫧', 'เปิดปั๊มลมไว้ตลอด รากต้องหายใจ'],
       ['⚗️', 'pH สูงกด pH Down ทีละครั้ง แล้วรอดูผล'],
       ['💡', 'เปิดไฟเท่าที่แดดขาด ให้อยู่ในงบไฟ'],
+    ],
+    speech: 'ฉันไม่มีอะไรจะสอนเธอแล้ว เรือนกระจกทั้งหลังเป็นของเธอ ตัดสินใจเองจนถึงวันเก็บเกี่ยว',
+    pose: 'point.webp',
+    play: [
+      { icon: '⚗️', see: 'เข็ม pH สูงกว่าแถบเขียว', act: 'กด "pH Down" ทีละครั้ง แล้วรอดูผลก่อนกดซ้ำ', dial: 'ph', device: 'phDown' },
+      { icon: '🫧', see: 'ปั๊มลม (Air Pump) ขึ้นว่า OFF', act: 'เปิดกลับทันที ถ้าขาดอากาศ รากจะเสีย', device: 'airPump' },
+      { icon: '⏸️', see: 'เกมหยุดเองพร้อมคำเตือน', act: 'อ่านคำเตือน ปรับอุปกรณ์ให้พร้อม แล้วเล่นต่อ' },
     ],
   },
 };
