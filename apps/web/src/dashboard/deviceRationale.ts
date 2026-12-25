@@ -1,4 +1,4 @@
-import type { ActuatorKey, PlayerDevice } from '@gol/shared';
+import type { ActuatorKey } from '@gol/shared';
 
 /**
  * เหตุผลของอุปกรณ์แต่ละตัว (SPEC § 4.15–4.17): ปัญหา → อุปกรณ์ → ผลดี → ผลข้างเคียง
@@ -54,9 +54,4 @@ export const DEVICE_RATIONALE: Record<ActuatorKey, DeviceRationale> = {
     benefit: 'กดทีละโดส (−0.2) แล้วรอดูผล ให้ pH กลับ 5.5–6.5',
     caution: 'เปิดค้างจน pH ต่ำกว่า 5.5 ผักเครียดเหมือนกัน — อย่ากดซ้ำรัว ๆ',
   },
-};
-
-/** อุปกรณ์ที่ผู้เล่นคุม → Actuator key สำหรับดึงเหตุผล */
-export const PLAYER_DEVICE_KEY: Record<PlayerDevice, ActuatorKey> = {
-  led: 'ledPct', refillPump: 'refillPump', nutrient: 'nutrientA', fan: 'fanPct', humidifier: 'humidifier', airPump: 'airPump', phDown: 'phDown',
 };

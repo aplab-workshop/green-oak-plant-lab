@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react';
-import { SCORE_REJECT_TEXT, type HistorySample, type LabSnapshot, type LevelId, type PlayerDevice } from '@gol/shared';
+import { SCORE_REJECT_TEXT, type HistorySample, type LabSnapshot, type LevelId } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { useAuthStore } from '../store/authStore';
 import { refreshMyScores, useScoreStore } from '../store/scoreStore';
 import { LeaderboardPanel, myBestText } from './Leaderboard';
 import { DEMO } from '../demo/mode';
+import { DEVICE_ICON } from './deviceLabels';
 import { sendCommand } from '../store/api';
 
 /** ไอคอนการ์ดด่าน (ข้อมูลเป้า/เวลา/งบ/อุปกรณ์มาจาก Server ใน snapshot.levels) */
 const LEVEL_ICON: Record<LevelId, string> = { L1: '🌱', L2: '🧪', L3: '🔥', L4: '🏆' };
-
-const DEVICE_ICON: Record<PlayerDevice, string> = {
-  led: '💡', refillPump: '🚰', nutrient: '🧪', fan: '🌀', humidifier: '🌫️', airPump: '🫧', phDown: '⚗️',
-};
 
 /** หน้าเลือกด่าน: การ์ด 4 ใบ + Free Play (P57: ยังกดไม่ได้) */
 export function LevelSelect({ onDone }: { onDone: () => void }) {

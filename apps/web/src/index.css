@@ -314,6 +314,37 @@ button:focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
   .prologue-box { min-height: 220px; padding: 34px 20px 18px; }
 }
 
+/* ===== P60: Role Brief — การ์ดภารกิจก่อนเริ่มด่าน (SPEC § 4.51) ===== */
+.brief { position: relative; padding: 24px 28px 8px; color: var(--game-ink); font-family: var(--font-game); }
+.brief-rank { display: inline-block; border-radius: 10px; background: var(--game-leaf-dark); padding: 3px 14px; font-size: 16px; font-weight: 500; color: white; }
+.brief-title { margin-top: 10px; font-size: clamp(24px, 4vw, 34px); font-weight: 600; line-height: 1.25; }
+.brief-story { margin-top: 2px; font-size: 18px; }
+.brief-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.brief-goals > div { display: flex; flex-direction: column; justify-content: center; border-radius: 16px; background: #dff3e4; padding: 10px 8px; text-align: center; }
+.brief-goals dt { font-size: 14px; }
+.brief-goals dd { font-size: 27px; font-weight: 600; line-height: 1.35; }
+.brief-goals .brief-devices { display: flex; min-height: 36px; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 6px; font-size: 21px; line-height: 1.2; }
+.brief-todo { display: flex; flex-direction: column; gap: 8px; font-size: 18px; font-weight: 500; }
+.brief-todo li { display: flex; gap: 10px; }
+.brief-stars { margin-top: 16px; font-size: 14px; color: #44604f; }
+.brief-dialog { position: relative; margin: auto; padding: 0; width: min(660px, calc(100vw - 24px)); max-width: none; max-height: none; overflow: visible; border: 0; background: transparent; }
+.brief-dialog::backdrop { background: #0d241ab8; }
+.brief-shell { max-height: calc(100dvh - 32px); overflow: auto; border: 4px solid var(--game-ink); border-radius: 28px; background: var(--game-paper); }
+.brief-close { position: absolute; top: 16px; right: 16px; z-index: 1; border-radius: 50%; padding: 8px; color: var(--game-ink); }
+.brief-close:hover { background: #e6ebe4; }
+.brief-accept { width: calc(100% - 56px); margin: 14px 28px 32px; padding: 9px 20px; font-size: 25px; }
+.brief-mascot { position: absolute; right: calc(100% - 14px); bottom: 0; width: 190px; transform-origin: 50% 100%; pointer-events: none; }
+@media (max-width: 1080px) { .brief-mascot { display: none; } }
+@media (max-width: 699px) {
+  .brief { padding: 20px 18px 4px; }
+  .brief-goals { gap: 7px; }
+  .brief-goals dt { font-size: 12px; }
+  .brief-goals dd { font-size: 22px; }
+  .brief-goals .brief-devices { font-size: 18px; }
+  .brief-todo { font-size: 16px; }
+  .brief-accept { width: calc(100% - 36px); margin: 12px 18px 24px; }
+}
+
 /* หน้าต่างที่เปิดจาก Home ใช้ชุดสไตล์เดียวกัน (Dialog อยู่ใน .home-screen จึงได้ฟอนต์ตาม) */
 .home-screen .detail-dialog, .auth-dialog { border: 4px solid var(--game-ink); background: var(--game-paper); }
 .home-screen .detail-dialog::backdrop, .auth-dialog::backdrop { background: #0d241ab8; backdrop-filter: none; }

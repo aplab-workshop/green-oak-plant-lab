@@ -1009,3 +1009,9 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 - `app/prologue.ts`: ข้อความ + ท่า Mascot, จำว่าเคยดูใน localStorage (มีตัวแปรสำรองเมื่อ Storage ถูกปิด); `app/PrologueScreen.tsx`: `<dialog>` เต็มจอ คลิกที่ใดก็ได้ = ถัดไป
 - `HomeScreen`: `story: HomeTarget | "home" | null` = ดูจบแล้วไปไหน; ลำดับคือ Login gate → Prologue (ครั้งแรก) → เป้าหมาย
 - ท่าใหม่ `public/mascot/{point,thumb,dash}.webp` ตัดจาก Pose Reference Sheet (ขยาย 2 เท่า ลบพื้นขาว); `run.png`/`happy.png` เดิมของฉาก 3D ไม่แตะ
+
+### 11.64 Implementation Notes (P60 — Role Brief, Guide Removed)
+
+- `game/briefText.ts` ข้อความต่อด่าน (เทสต์บังคับ ≤ 3 ข้อ, ไม่มีตัวเลข, ไม่พูดถึงอุปกรณ์ที่ด่านล็อก); `game/RoleBrief.tsx` = การ์ด + `RoleBriefDialog`; ตัวเลขจาก `snapshot.level`
+- ลบ `dashboard/GuidePanel.tsx`, `guideContent.ts` และ `PLAYER_DEVICE_KEY`; ไอคอน/ชื่ออุปกรณ์ย้ายไป `game/deviceLabels.ts`; `deviceRationale.ts` เหลือใช้ในการ์ดอุปกรณ์ของฉาก
+- Dock ภารกิจ = `<RoleBrief />` (เมื่ออยู่ในด่าน) + `ScenarioPanel` เดิม

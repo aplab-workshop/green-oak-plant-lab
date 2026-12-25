@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Activity, BookOpen, House, ChartNoAxesCombined, ChevronRight, Droplets, Leaf, List, Maximize2, SlidersHorizontal, Sprout, Trophy, X } from 'lucide-react';
+import { Activity, House, ChartNoAxesCombined, ChevronRight, Droplets, Leaf, List, Maximize2, SlidersHorizontal, Sprout, Trophy, X } from 'lucide-react';
 import { Header } from './Header';
 import { SensorPanel } from '../dashboard/SensorPanel';
 import { ActuatorPanel } from '../dashboard/ActuatorPanel';
@@ -8,12 +8,12 @@ import { SimControls } from '../dashboard/SimControls';
 import { ScenarioPanel } from '../dashboard/ScenarioPanel';
 import { TrendChart } from '../dashboard/TrendChart';
 import { EventLog } from '../dashboard/EventLog';
-import { GuidePanel, LevelBriefing } from '../dashboard/GuidePanel';
 import { LossStoryView } from '../dashboard/LossStoryView';
 import { AutoPauseBanner, AutoPauseToggle, ChallengeCard, WaterAlertBanner } from '../dashboard/ChallengeCard';
 import { PlantView } from '../scene/PlantView';
 import { LevelSelect as LevelSelectScreen, WinScreen } from '../game/LevelScreens';
 import { HelperBubble } from '../game/HelperBubble';
+import { RoleBrief, RoleBriefDialog } from '../game/RoleBrief';
 import { LevelWatch } from '../game/LevelWatch';
 import { GrowthMeter } from '../game/GrowthMeter';
 import { useLabStore } from '../store/labStore';
@@ -22,7 +22,7 @@ import { DetailDialog } from './DetailDialog';
 import { HomeScreen } from './HomeScreen';
 import { useAuthStore } from '../store/authStore';
 
-type Detail = 'sensors' | 'actuators' | 'plant' | 'scenario' | 'trends' | 'timeline' | 'score' | 'guide';
+type Detail = 'sensors' | 'actuators' | 'plant' | 'scenario' | 'trends' | 'timeline' | 'score';
 const PINNABLE: Detail[] = ['sensors', 'plant', 'actuators', 'trends'];
 const ITEMS: { key: Detail; label: string; icon: ReactNode }[] = [
   { key: 'sensors', label: 'Sensors', icon: <Activity /> },
@@ -31,7 +31,6 @@ const ITEMS: { key: Detail; label: string; icon: ReactNode }[] = [
   { key: 'scenario', label: 'ภารกิจ', icon: <Leaf /> },
   { key: 'trends', label: 'กราฟ', icon: <ChartNoAxesCombined /> },
   { key: 'timeline', label: 'Timeline', icon: <List /> },
-  { key: 'guide', label: 'คู่มือ', icon: <BookOpen /> },
 ];
 
 function ScoreDetail() {
@@ -86,7 +85,7 @@ export function App() {
   const round = snap ? `${snap.labId}:${snap.runId}` : '';
   const lost = game?.status === 'lost';
   const showLoss = lost && seenLoss !== round;
-  // Briefing เด้งครั้งเดียวต่อรอบตอนรอเริ่ม (ready) บอกเป้าหมาย/สิ่งที่ต้องทำ/ข้อควรระวัง
+  // Role Brief เด้งครั้งเดียวต่อรอบตอนรอเริ่ม (ready) — P60 / SPEC § 4.51
   const [seenBrief, setSeenBrief] = useState('');
   const [showLevels, setShowLevels] = useState(false);
   const showBrief = game?.status === 'ready' && seenBrief !== round && !showLoss && !showLevels;
@@ -110,11 +109,11 @@ export function App() {
       case 'sensors': return <SensorPanel />;
       case 'actuators': return <ActuatorPanel />;
       case 'plant': return <PlantDetail />;
-      case 'scenario': return <ScenarioPanel />;
+      // P60: อ่านภารกิจของด่านซ้ำได้จาก Dock
+      case 'scenario': return <>{gameMode && <RoleBrief />}<ScenarioPanel /></>;
       case 'trends': return <TrendChart selectedChart={chart} onChartChange={setChart} />;
       case 'timeline': return <EventLog />;
       case 'score': return <ScoreDetail />;
-      case 'guide': return <GuidePanel />;
     }
   };
   const pinned = (key: Detail) => panels.includes(key) && <aside className={`workspace-panel workspace-${key}`} aria-label={`แผง${ITEMS.find((i) => i.key === key)!.label}`}>
@@ -206,20 +205,13 @@ export function App() {
     {showWin && !detail && <DetailDialog title="🎉 ผ่านด่าน" close={() => setSeenWin(round)}>
       <WinScreen onLevels={() => { setSeenWin(round); setShowLevels(true); }} onClose={() => setSeenWin(round)} />
     </DetailDialog>}
-    {detail && !showLoss && <DetailDialog title={detail === 'score' ? 'คะแนนการดูแล' : detail === 'guide' ? '📖 คู่มือเกม' : ITEMS.find((x) => x.key === detail)!.label} close={closeDetail}>
+    {detail && !showLoss && <DetailDialog title={detail === 'score' ? 'คะแนนการดูแล' : ITEMS.find((x) => x.key === detail)!.label} close={closeDetail}>
       {content(detail)}
     </DetailDialog>}
-    {showBrief && !detail && <DetailDialog title="🌱 ภารกิจก่อนเริ่มปลูก" close={() => setSeenBrief(round)}>
-      <div className="space-y-5 p-6"><LevelBriefing />
-        <div className="flex flex-wrap justify-end gap-3">
-          <button className="rounded-xl border px-4 py-2 text-sm" onClick={() => { setSeenBrief(round); open('guide'); }}>📖 อ่านคู่มือเต็ม</button>
-          <button className="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-semibold text-white" onClick={async () => {
-            setSeenBrief(round);
-            await sendCommand({ type: 'startGame' });
-          }}>เริ่มปลูก 🌱</button>
-        </div>
-      </div>
-    </DetailDialog>}
+    {showBrief && !detail && <RoleBriefDialog onClose={() => setSeenBrief(round)} onAccept={() => {
+      setSeenBrief(round);
+      void sendCommand({ type: 'startGame' });
+    }} />}
     {showLoss && <DetailDialog title={game.lostReason === 'timeout' ? 'Game Over — หมดเวลา' : 'Game Over — ต้นไม้ตายหมด'} close={() => setSeenLoss(round)}>
       <div className="p-6"><h3 className="mb-4 text-center text-xl font-bold text-slate-800">📖 เกิดอะไรขึ้นกับสวนรอบนี้?</h3>
         <LossStoryView />
