@@ -21,6 +21,9 @@ export const POT = {
   holeRadius: 0.028,
 } as const;
 
+/** ความยาวหัววัด pH/EC จากผิวบนของฝา — ปลายหัววัดกำหนด EC_PROBE_MIN_LEVEL_PCT */
+export const PROBE_LENGTH = 0.17;
+
 /** ระยะห่าง Net Pot ตามแกน x (คอลัมน์) และ z (แถว) */
 const POT_SPACING_X = 0.15;
 const POT_SPACING_Z = 0.2;

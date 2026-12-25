@@ -1,4 +1,4 @@
-import type { EventEntry, HistorySample } from '@gol/shared';
+import { ecReading, type EventEntry, type HistorySample } from '@gol/shared';
 
 /** แปลงข้อมูลจาก Server เท่านั้น; ไม่มีการคำนวณ Model ฝั่ง Web */
 export function historyForPlant(history: HistorySample[], plantId: number, endS: number, hours: number) {
@@ -6,7 +6,7 @@ export function historyForPlant(history: HistorySample[], plantId: number, endS:
     const p = h.plants.find((p) => p.id === plantId);
     return {
       t: h.simTimeS, waterLevelPct: h.waterLevelPct, airTempC: h.airTempC, rhPct: h.rhPct,
-      ecMsCm: h.ecMsCm, ph: h.ph, estimatedOxygen: h.estimatedOxygen * 100,
+      ecMsCm: ecReading(h), ph: h.ph, estimatedOxygen: h.estimatedOxygen * 100,
       biomassG: p?.biomassG ?? null, health: p?.health ?? null,
       hydration: p ? p.hydration * 100 : null, waterStress: p ? p.waterStress * 100 : null,
       lightStress: p ? p.lightStress * 100 : null, nutrientStress: p ? p.nutrientStress * 100 : null,

@@ -132,6 +132,10 @@ describe('Events & auto-pause in LabSession — P23 / AC-39', () => {
     snap = t.lab.snapshot();
     expect(snap.alerts.join()).toContain('เข้มเกิน');
     expect(snap.paused).toBe(false);
+    // P64: น้ำต่ำจนหัววัด EC พ้นน้ำ → เหลือแค่เตือนน้ำ ไม่อ้างเลข EC
+    t.lab.sim.setWaterLevelPct(10);
+    await runReal(t, 200);
+    expect(t.lab.snapshot().alerts).toEqual([expect.stringMatching(/น้ำเหลือ/)]);
     expect(t.lab.events.list().filter((e) => e.kind === 'game.autopause')).toHaveLength(0);
   });
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createLeafGeometry, leafHalfWidth } from '../src/scene/leafGeometry';
 import { BASE_LEAF_LENGTH, hash01, leafLayout } from '../src/scene/leafLayout';
-import { potPosition } from '../src/scene/layout';
+import { EC_PROBE_MIN_LEVEL_PCT } from '@gol/shared';
+import { POT, PROBE_LENGTH, TANK, potPosition } from '../src/scene/layout';
 
 describe('leaf geometry', () => {
   it('builds a grid with colours and normals', () => {
@@ -22,6 +23,12 @@ describe('leaf geometry', () => {
       if (a * b < 0) turns++;
     }
     expect(turns).toBeGreaterThanOrEqual(4); // มีหยักหลายลอน
+  });
+});
+
+describe('EC probe (P64)', () => {
+  it('reads only when the water reaches the probe tip drawn in the scene', () => {
+    expect(((POT.topY - PROBE_LENGTH) / TANK.height) * 100).toBeCloseTo(EC_PROBE_MIN_LEVEL_PCT, 5);
   });
 });
 

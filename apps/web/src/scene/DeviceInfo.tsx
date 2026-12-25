@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { SENSOR_REGISTERS, deviceName } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { fmt } from '../lib/format';
-import { SENSOR_META } from '../dashboard/sensorMeta';
+import { EC_DRY_HINT, SENSOR_META, readSensor } from '../dashboard/sensorMeta';
 import { ACTUATOR_INFO, SENSOR_DEVICES } from './devices';
 import { DEVICE_RATIONALE } from '../dashboard/deviceRationale';
 import { useSceneStore } from './sceneStore';
@@ -52,19 +52,20 @@ export function DeviceInfo() {
         <ul className="mt-1 space-y-0.5">
           {info.keys.map((k) => {
             const reg = SENSOR_REGISTERS.find((r) => r.key === k)!;
+            const value = readSensor(snap.sensors, k);
             return (
               <li key={k} className="flex justify-between gap-3 text-xs">
                 <span className="text-slate-600">
                   {reg.label} <span className="font-mono text-slate-400">{deviceName('D', reg.address)}</span>
                 </span>
                 <span className="font-mono font-semibold text-slate-800">
-                  {fmt(snap.sensors[k], SENSOR_META[k].digits)} {reg.unit}
+                  {value === null ? '—' : fmt(value, SENSOR_META[k].digits)} {reg.unit}
                 </span>
               </li>
             );
           })}
         </ul>
-        <p className="mt-1 text-xs text-slate-600">{info.description}</p>
+        <p className="mt-1 text-xs text-slate-600">{info.keys.some((k) => readSensor(snap.sensors, k) === null) ? EC_DRY_HINT : info.description}</p>
       </>
     );
   }

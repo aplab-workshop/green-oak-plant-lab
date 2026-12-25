@@ -26,6 +26,13 @@ export const SENSOR_RANGES: Partial<Record<SensorKey, SensorRange>> = {
   vpdKPa: { ok: [0.5, 1.7], warn: [0.3, 2.3] },
 };
 
+/** ปลายหัววัด EC สูง 4.2 cm จากก้นถัง 20 cm (ตรงกับฉาก 3D) — น้ำต่ำกว่านี้หัววัดพ้นน้ำ (SPEC § 4.54) */
+export const EC_PROBE_MIN_LEVEL_PCT = 21;
+
+/** ค่า EC สำหรับแสดงผล: null = หัววัดพ้นน้ำ (Model และ D105 ไม่เปลี่ยน) */
+export const ecReading = (r: Pick<SensorReadings, 'ecMsCm' | 'waterLevelPct'>): number | null =>
+  r.waterLevelPct >= EC_PROBE_MIN_LEVEL_PCT ? r.ecMsCm : null;
+
 export function sensorStatus(key: SensorKey, value: number): SensorStatus {
   const r = SENSOR_RANGES[key];
   if (!r) return 'neutral';

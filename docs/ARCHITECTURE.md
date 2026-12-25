@@ -1026,3 +1026,9 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 
 - CSS หน้า Home และหน้าต่าง Login กลับเป็นชุดก่อน P58; ปุ่มสไตล์เกมแยกเป็น `.game-btn` / `.game-btn-alt` ใช้ในการ์ดภารกิจและแผนที่ด่าน — แก้ `.home-btn` ไม่กระทบกัน
 - `HomeScreen` คง `homeGate`/`HomeTarget`/Prologue เดิม; ตัด `homeGreeting`
+
+### 11.67 Implementation Notes (P64 — EC Reading When the Tank Is Empty)
+
+- `ecReading()` / `EC_PROBE_MIN_LEVEL_PCT` อยู่ใน `packages/shared/src/sensorRanges.ts`; `null` = หัววัดพ้นน้ำ. ฝั่ง Web อ่านผ่าน `readSensor()` ใน `dashboard/sensorMeta.ts` — จุดใหม่ที่แสดง EC ให้ใช้ตัวนี้ อย่าอ่าน `sensors.ecMsCm` ตรง ๆ
+- เกณฑ์ 21 % ผูกกับ `PROBE_LENGTH` ใน `scene/layout.ts` (มีเทสต์); เปลี่ยนความยาวหัววัดต้องเปลี่ยนเกณฑ์ด้วย
+- Snapshot, History, Run log และ D105 ยังเป็นค่าจาก Model; `LabSession.alerts()` แค่ไม่แสดงแถบ EC ขณะหัววัดพ้นน้ำ — Event `tank.ec_alert` และ Auto-pause ไม่เปลี่ยน

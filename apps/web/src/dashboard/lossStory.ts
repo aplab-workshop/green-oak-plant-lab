@@ -1,4 +1,4 @@
-import type { CareProgress, EventEntry, HistorySample, PlantState } from '@gol/shared';
+import { ecReading, type CareProgress, type EventEntry, type HistorySample, type PlantState } from '@gol/shared';
 
 /**
  * เล่าเรื่อง "ทำไมรอบนี้แพ้" แบบเข้าใจง่ายจาก Event/History/State ที่ Server ส่งมา
@@ -68,6 +68,8 @@ export function buildLossStory(
   };
   const sampleAt = (t: number) => history.reduce<HistorySample | undefined>((best, h) =>
     !best || Math.abs(h.simTimeS - t) < Math.abs(best.simTimeS - t) ? h : best, undefined);
+  /** EC ขณะนั้น; undefined = ไม่มีข้อมูลหรือหัววัดพ้นน้ำ (P64) */
+  const ecAt = (t: number) => { const h = sampleAt(t); return h ? ecReading(h) ?? undefined : undefined; };
   const inRound = events.filter((e) => e.simTimeS >= startS && e.simTimeS <= endS).sort((a, b) => a.simTimeS - b.simTimeS || a.id - b.id);
   const first = (kind: string) => inRound.find((e) => e.kind === kind);
 
@@ -83,7 +85,7 @@ export function buildLossStory(
   add(first('tank.empty'), '🏜️', () => 'ถังน้ำแห้งสนิท ไม่เหลือน้ำให้ผักดื่มเลย');
   add(first('plant.water_stress'), '😟', (e) => `${plantName(e.plantId!)} เริ่มกระหายน้ำ`);
   add(first('plant.light_stress'), '🔥', (e) => `${plantName(e.plantId!)} โดนแสงแรงและความร้อนจนใบเริ่มม้วน`);
-  add(first('plant.nutrient_stress'), '🧪', (e) => `${plantName(e.plantId!)} ${nutrientText(sampleAt(e.simTimeS)?.ecMsCm)}`);
+  add(first('plant.nutrient_stress'), '🧪', (e) => `${plantName(e.plantId!)} ${nutrientText(ecAt(e.simTimeS))}`);
   add(first('plant.root_stress'), '🫧', (e) => `รากของ${plantName(e.plantId!)}หายใจไม่ออก (ปั๊มลมปิดหรือน้ำอุ่นเกินไป)`);
   add(first('plant.wilting'), '🥀', (e) => `${plantName(e.plantId!)} ใบเหี่ยวห้อยลง เริ่มบาดเจ็บแบบรักษาไม่หาย`);
   // เรียงตามเวลา แล้วต่อด้วยการตาย (จัดกลุ่มต้นที่ตายวันเดียวกัน)

@@ -4,6 +4,7 @@ import {
   AIR_HUMID_VPD,
   LIGHT_LOAD_STRESS_H,
   airComfort,
+  ecReading,
   LIGHT_LOAD_WARN_H,
   SENSOR_RANGES,
   isDaytime,
@@ -78,7 +79,10 @@ export function watchDials(s: LabSnapshot): WatchDial[] {
   out.push({ key: 'lightLoad', icon: '🌙', label: 'แสงสะสม', value: load, display: `${load.toFixed(0)} ชม.`,
     rangeText: `< ${LIGHT_LOAD_WARN_H} ชม.`, scale: [0, 24], ok: loadOk, warn: loadWarn, status: statusIn(load, loadOk, loadWarn) });
 
-  if (canControl(s, 'nutrient')) out.push(sensorDial('ec', 'ecMsCm', '🧪', 'EC (ปุ๋ย)', r.ecMsCm, '', 2, 1, [0, 2.5]));
+  if (canControl(s, 'nutrient')) {
+    const ec = sensorDial('ec', 'ecMsCm', '🧪', 'EC (ปุ๋ย)', r.ecMsCm, '', 2, 1, [0, 2.5]);
+    out.push(ecReading(r) === null ? { ...ec, value: 0, display: '—', status: 'neutral' } : ec); // P64: หัววัดพ้นน้ำ
+  }
   if (canControl(s, 'fan')) out.push(sensorDial('temp', 'airTempC', '🌡️', 'อุณหภูมิ', r.airTempC, '°C', 1, 0, [10, 35]));
   if (canControl(s, 'humidifier')) {
     // P33: อากาศอธิบายเป็นคำ แห้ง/เหมาะสม/ชื้นจัด (เข็มตาม VPD) พร้อม RH %

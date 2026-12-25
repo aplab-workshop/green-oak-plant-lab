@@ -70,6 +70,15 @@ describe('Game Over story', () => {
     expect(story.tips).toHaveLength(1);
   });
 
+  it('never quotes an EC number read from an empty tank (P64)', () => {
+    const story = buildLossStory(
+      { lostReason: 'allDead', elapsedS: DAY, endedAtS: START + DAY, targetG: 10, timeLimitS: null, deadPlantIds: [1], totalPlants: 1 },
+      [plant(1, { damage: 1, nutrientStress: 0.9 })], [ev(3600, 'plant.nutrient_stress', 1)], [sample(3600, { ecMsCm: 80, waterLevelPct: 0 })],
+    );
+    expect(story.lines[0]!.text).toContain('ได้อาหารไม่พอดี');
+    expect(story.lines[0]!.text).not.toContain('EC');
+  });
+
   it('groups a whole-garden death and adds the light tip when LED was never on', () => {
     const dead = [1, 2, 3].map((id) => plant(id, { damage: 1, nutrientStress: 0.9 }));
     const story = buildLossStory(

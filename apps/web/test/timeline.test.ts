@@ -33,6 +33,12 @@ function deferred() {
 }
 
 describe('selected plant timeline', () => {
+  it('leaves a gap in the EC line while the probe is out of the water (P64)', () => {
+    const rows = historyForPlant([{ ...sample(0), waterLevelPct: 0, ecMsCm: 80 }, sample(3600)], 1, 3600, 6);
+    expect(rows.map((r) => r.ecMsCm)).toEqual([null, 1.2]);
+    expect(rows[0]!.ph).toBe(6);
+  });
+
   it('uses the selected plant and inclusive time range, never lab averages', () => {
     const history = [0, 3, 4, 10, 11].map((h) => sample(h * 3600));
     const rows = historyForPlant(history, 1, 10 * 3600, 6);

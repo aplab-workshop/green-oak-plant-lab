@@ -172,6 +172,12 @@ describe('level watch HUD (P31)', () => {
     expect(watchDials(tired).find((x) => x.key === 'lightLoad')).toMatchObject({ value: 17, status: 'warn' });
   });
 
+  it('EC dial shows a dash when the tank is too empty for the probe (P64)', () => {
+    const ec = (waterLevelPct: number, ecMsCm: number) => watchDials(snap({}, { waterLevelPct, ecMsCm })).find((x) => x.key === 'ec');
+    expect(ec(0, 80)).toMatchObject({ display: '—', status: 'neutral' });
+    expect(ec(30, 4)).toMatchObject({ display: '4.00', status: 'alarm' });
+  });
+
   it('air dial explains VPD as dry / ok / humid with RH below (P33)', () => {
     const air = (vpdKPa: number, rhPct: number) => watchDials(snap({ level: L4 }, { vpdKPa, rhPct })).find((x) => x.key === 'air')!;
     expect(air(1.0, 65)).toMatchObject({ display: 'เหมาะสม', status: 'ok', rangeText: 'RH 65%' });

@@ -3,7 +3,7 @@ import { SENSOR_REGISTERS, deviceName } from '@gol/shared';
 import { useLabStore } from '../store/labStore';
 import { fmt } from '../lib/format';
 import { Panel } from './Panel';
-import { SENSOR_META, sensorStatus, type SensorStatus } from './sensorMeta';
+import { EC_DRY_HINT, SENSOR_META, readSensor, sensorStatus, type SensorStatus } from './sensorMeta';
 
 const DOT: Record<SensorStatus, string> = {
   ok: 'bg-emerald-500',
@@ -19,10 +19,10 @@ export function SensorPanel() {
       <ul className="divide-y divide-slate-100">
         {SENSOR_REGISTERS.map((reg) => {
           const meta = SENSOR_META[reg.key];
-          const value = sensors?.[reg.key];
-          const status = value === undefined ? 'neutral' : sensorStatus(reg.key, value);
+          const value = sensors ? readSensor(sensors, reg.key) : null;
+          const status = value === null ? 'neutral' : sensorStatus(reg.key, value);
           return (
-            <li key={reg.key} className="flex items-center gap-2 px-3 py-1.5" title={meta.hint}>
+            <li key={reg.key} className="flex items-center gap-2 px-3 py-1.5" title={sensors && value === null ? EC_DRY_HINT : meta.hint}>
               <span className={`h-2 w-2 shrink-0 rounded-full ${DOT[status]}`} />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-xs text-slate-500">
@@ -33,7 +33,7 @@ export function SensorPanel() {
               </div>
               <div className="text-right">
                 <span className="font-mono text-base font-semibold text-slate-800 tabular-nums">
-                  {value === undefined ? '—' : fmt(value, meta.digits)}
+                  {value === null ? '—' : fmt(value, meta.digits)}
                 </span>
                 <span className="ml-1 text-xs text-slate-500">{reg.unit}</span>
               </div>

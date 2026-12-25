@@ -1,4 +1,4 @@
-import { SENSOR_RANGES, sensorStatus, type SensorKey, type SensorStatus } from '@gol/shared';
+import { SENSOR_RANGES, ecReading, sensorStatus, type SensorKey, type SensorReadings, type SensorStatus } from '@gol/shared';
 
 export { sensorStatus, type SensorStatus };
 
@@ -12,6 +12,11 @@ export interface SensorMeta {
   /** แสดงเป็นค่าประมาณ */
   estimated?: boolean;
 }
+
+export const EC_DRY_HINT = 'หัววัด EC อยู่เหนือผิวน้ำ — เติมน้ำก่อนจึงอ่านค่าได้';
+
+/** ค่าที่ใช้แสดงผล; null = อ่านไม่ได้ (EC ตอนหัววัดพ้นน้ำ, SPEC § 4.54) */
+export const readSensor = (s: SensorReadings, key: SensorKey): number | null => (key === 'ecMsCm' ? ecReading(s) : s[key]);
 
 const range = (k: SensorKey) => {
   const r = SENSOR_RANGES[k];

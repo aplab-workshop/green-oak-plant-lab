@@ -3,13 +3,13 @@ import { useFrame } from '@react-three/fiber';
 import { MathUtils, type Group } from 'three';
 import { useLabStore } from '../store/labStore';
 import { Clickable } from './Clickable';
-import { POT, TANK, cm } from './layout';
+import { POT, PROBE_LENGTH, TANK, cm } from './layout';
 
 const LID_TOP = POT.topY;
 const PROBE_Z = -TANK.depth / 2 + 0.025;
 
 /** หัววัดจุ่มจากฝาลงในน้ำ */
-function Probe({ x, color, length = 0.17 }: { x: number; color: string; length?: number }) {
+function Probe({ x, color, length = PROBE_LENGTH }: { x: number; color: string; length?: number }) {
   return (
     <group position={[x, LID_TOP, PROBE_Z]}>
       <mesh position={[0, 0.02, 0]}>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Activity, House, ChartNoAxesCombined, ChevronRight, Droplets, Leaf, List, Maximize2, SlidersHorizontal, Sprout, Trophy, X } from 'lucide-react';
 import { Header } from './Header';
 import { SensorPanel } from '../dashboard/SensorPanel';
+import { EC_DRY_HINT, readSensor } from '../dashboard/sensorMeta';
 import { ActuatorPanel } from '../dashboard/ActuatorPanel';
 import { PlantDetail, PlantSelector } from '../dashboard/PlantDetail';
 import { SimControls } from '../dashboard/SimControls';
@@ -160,12 +161,13 @@ export function App() {
       <span className="block text-xs text-slate-600">{'⭐'.repeat(game.stars)} · คะแนน {game.score} (โบนัส +{game.harvestBonus}) · เลือกด่านถัดไปหรือ Reset</span>
     </button>}
   </>;
+  const ec = snap ? readSensor(snap.sensors, 'ecMsCm') : null;
   const sensorCard = (
     <button className="hud-card sensor-card" onClick={() => open('sensors')} aria-label="ขยาย Sensors">
       <span className="mb-3 flex items-center justify-between text-xs font-semibold text-slate-500"><span className="flex items-center gap-2"><Droplets size={15} /> สภาพแวดล้อม</span><Maximize2 size={13} /></span>
       <span className="sensor-values">
         <span>น้ำ <b>{snap?.sensors.waterLevelPct.toFixed(0) ?? '—'}<small>%</small></b></span>
-        <span>EC <b>{snap?.sensors.ecMsCm.toFixed(2) ?? '—'}<small>mS/cm</small></b></span>
+        <span title={snap && ec === null ? EC_DRY_HINT : undefined}>EC <b>{ec?.toFixed(2) ?? '—'}<small>mS/cm</small></b></span>
         <span>pH <b>{snap?.sensors.ph.toFixed(2) ?? '—'}</b></span>
       </span>
     </button>

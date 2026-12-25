@@ -18,6 +18,7 @@ import {
   SENSOR_RANGES,
   SENSOR_REGISTERS,
   airComfort,
+  ecReading,
 } from '@gol/shared';
 import {
   LEVELS, SimClock, Simulation, findLevel, levelInfo, levelPct, levelRound, waterHeightCm,
@@ -318,6 +319,7 @@ export class LabSession {
     if (this.waterLow) out.push(this.waterAlertText(r.waterLevelPct, lim));
     for (const rule of RANGE_ALERTS) {
       const o = this.rangeOut.get(rule.event);
+      if (rule.event === 'tank.ec_alert' && ecReading(r) === null) continue; // P64: หัววัดพ้นน้ำ
       if (o) out.push(rule.text(r, o));
     }
     return out;
