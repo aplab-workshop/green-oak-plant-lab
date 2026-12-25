@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Clapperboard, LogOut, Map as MapIcon, Play, Trophy, UserRound } from 'lucide-react';
+import { CirclePlay, Clapperboard, LogOut, Map as MapIcon, Play, Trophy, UserRound } from 'lucide-react';
 import { PlantView } from '../scene/PlantView';
 import { DEMO } from '../demo/mode';
 import { initAuth, logout, useAuthStore } from '../store/authStore';
 import { AuthDialog } from './AuthDialog';
 import { LeaderboardPanel } from '../game/Leaderboard';
 import { LevelMap } from '../game/LevelMap';
+import { VideoButton } from '../game/VideoButton';
+import { HOME_VIDEOS } from '../game/videos';
 import { useLabStore } from '../store/labStore';
 import { DetailDialog } from './DetailDialog';
 import { homeGate, type HomeTarget } from './homeModel';
@@ -24,6 +26,7 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
   /** สิ่งที่ผู้เล่นกดไว้ก่อน Login — null = ไม่ได้เปิดหน้าต่าง Login */
   const [auth, setAuth] = useState<HomeTarget | null>(null);
   const [board, setBoard] = useState(false);
+  const [videos, setVideos] = useState(false);
   /** Prologue ที่เปิดอยู่: ดูจบแล้วไปไหน (home = ดูซ้ำ กลับหน้าเดิม) */
   const [story, setStory] = useState<HomeTarget | 'home' | null>(null);
   const status = useAuthStore((s) => s.status);
@@ -94,6 +97,9 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
               <Clapperboard size={22} /> เรื่องราว
             </button>
           </div>
+          <button type="button" className="home-btn home-btn-secondary" onClick={() => setVideos(true)}>
+            <CirclePlay size={24} /> วิดีโอ
+          </button>
           {status === 'signedIn' && <button type="button" className="home-btn home-btn-secondary" onClick={() => setBoard(true)}>
             <Trophy size={24} /> ตารางอันดับ
           </button>}
@@ -121,6 +127,13 @@ export function HomeScreen({ onPlay }: { onPlay: () => void }) {
     {story && <PrologueScreen onDone={storyDone} />}
     {levels && <DetailDialog title="🗺️ แผนที่ด่าน" close={() => setLevels(false)}>
       <LevelMap onDone={onPlay} />
+    </DetailDialog>}
+    {videos && <DetailDialog title="🎬 วิดีโอ" close={() => setVideos(false)}>
+      <ul className="video-list">
+        {HOME_VIDEOS.map((v) => <li key={v.youtubeId}><VideoButton video={v} className="video-item">
+          <CirclePlay size={26} aria-hidden /> <span>{v.title}</span> <small>{v.length}</small>
+        </VideoButton></li>)}
+      </ul>
     </DetailDialog>}
     {board && <DetailDialog title="🏆 ตารางอันดับ" close={() => setBoard(false)}>
       <LeaderboardPanel />

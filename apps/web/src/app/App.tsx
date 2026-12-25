@@ -15,11 +15,12 @@ import { PlantView } from '../scene/PlantView';
 import { LevelMap } from '../game/LevelMap';
 import { WinScreen } from '../game/LevelScreens';
 import { HelperBubble } from '../game/HelperBubble';
-import { RoleBrief, RoleBriefDialog } from '../game/RoleBrief';
+import { LevelVideoButton, RoleBrief, RoleBriefDialog } from '../game/RoleBrief';
 import { LevelWatch } from '../game/LevelWatch';
 import { GrowthMeter } from '../game/GrowthMeter';
 import { useLabStore } from '../store/labStore';
 import { sendCommand } from '../store/api';
+import { holdTime } from '../store/holdTime';
 import { DetailDialog } from './DetailDialog';
 import { HomeScreen } from './HomeScreen';
 import { useAuthStore } from '../store/authStore';
@@ -91,19 +92,15 @@ export function App() {
   const [seenBrief, setSeenBrief] = useState('');
   const [showLevels, setShowLevels] = useState(false);
   // P61: เปิดแผนที่ระหว่างเล่น = หยุดเวลาไว้ให้อ่าน แล้วเดินต่อเมื่อปิด (เฉพาะรอบเดิมที่แผนที่เป็นคนหยุด)
-  const mapPause = useRef<{ round: string; done: Promise<boolean> } | null>(null);
+  const releaseTime = useRef(() => {});
   const openLevels = () => {
-    if (game?.status === 'playing' && !snap?.paused) mapPause.current = { round, done: sendCommand({ type: 'pause' }) };
+    releaseTime.current = holdTime();
     setShowLevels(true);
   };
   const closeLevels = () => {
     setShowLevels(false);
-    const held = mapPause.current;
-    mapPause.current = null;
-    void held?.done.then((ok) => {
-      const now = useLabStore.getState().snapshot;
-      if (ok && now?.paused && now.game.status === 'playing' && `${now.labId}:${now.runId}` === held.round) void sendCommand({ type: 'resume' });
-    });
+    releaseTime.current();
+    releaseTime.current = () => {};
   };
   const showBrief = game?.status === 'ready' && seenBrief !== round && !showLoss && !showLevels;
   // P24b: Layout P19 ทุกโหมด + การ์ดเลือกด่าน/หน้าผ่านด่าน/ข้อความผู้ช่วย
@@ -127,7 +124,7 @@ export function App() {
       case 'actuators': return <ActuatorPanel />;
       case 'plant': return <PlantDetail />;
       // P60: อ่านภารกิจของด่านซ้ำได้จาก Dock
-      case 'scenario': return <>{gameMode && <RoleBrief />}<ScenarioPanel /></>;
+      case 'scenario': return <>{gameMode && <><RoleBrief /><div className="brief-actions"><LevelVideoButton /></div></>}<ScenarioPanel /></>;
       case 'trends': return <TrendChart selectedChart={chart} onChartChange={setChart} />;
       case 'timeline': return <EventLog />;
       case 'score': return <ScoreDetail />;

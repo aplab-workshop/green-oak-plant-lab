@@ -1032,3 +1032,10 @@ Root ยาวเกินก้นถัง: ความยาวรากท�
 - `ecReading()` / `EC_PROBE_MIN_LEVEL_PCT` อยู่ใน `packages/shared/src/sensorRanges.ts`; `null` = หัววัดพ้นน้ำ. ฝั่ง Web อ่านผ่าน `readSensor()` ใน `dashboard/sensorMeta.ts` — จุดใหม่ที่แสดง EC ให้ใช้ตัวนี้ อย่าอ่าน `sensors.ecMsCm` ตรง ๆ
 - เกณฑ์ 21 % ผูกกับ `PROBE_LENGTH` ใน `scene/layout.ts` (มีเทสต์); เปลี่ยนความยาวหัววัดต้องเปลี่ยนเกณฑ์ด้วย
 - Snapshot, History, Run log และ D105 ยังเป็นค่าจาก Model; `LabSession.alerts()` แค่ไม่แสดงแถบ EC ขณะหัววัดพ้นน้ำ — Event `tank.ec_alert` และ Auto-pause ไม่เปลี่ยน
+
+### 11.68 Implementation Notes (P65 — Videos in the Game)
+
+- `game/videos.ts` = รหัส/ชื่อ/ความยาวคลิปทั้งหมด; `game/VideoButton.tsx` = ปุ่ม + หน้าต่างเล่น (iframe มีเฉพาะตอนเปิด)
+- `store/holdTime.ts` ใช้ร่วมกับแผนที่ด่าน: เรียกจาก Event handler เท่านั้น (ใน Effect จะยิงซ้ำใน StrictMode)
+- Player ใช้ `hl=en`: ทดลองแล้ว `hl=th` ทำให้ YouTube เปิดซับอัตโนมัติทับซับที่ฝังในคลิป (`cc_load_policy=0` ไม่ช่วย)
+- `DetailDialog` หยุด event `cancel` ไม่ให้ไหลไปหา dialog แม่ (React ส่งต่อให้) — Esc จึงปิดทีละหน้าต่าง; ใน `PrologueScreen` ปุ่มอยู่ใน `.prologue-tools` ที่กันคลิก/คีย์ไม่ให้เปลี่ยนประโยค

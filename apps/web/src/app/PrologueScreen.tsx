@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { VideoButton } from '../game/VideoButton';
+import { STORY_VIDEO } from '../game/videos';
 import { PROLOGUE } from './prologue';
 
 /**
@@ -39,6 +41,10 @@ export function PrologueScreen({ onDone }: { onDone: () => void }) {
         <button type="button" autoFocus className="prologue-next">{last ? 'พร้อมแล้ว!' : 'ต่อไป ▶'}</button>
       </div>
     </div>
-    <button type="button" className="prologue-skip" onClick={(e) => { e.stopPropagation(); onDone(); }}>ข้าม ⏭</button>
+    {/* คลิก/คีย์ในปุ่มและหน้าต่างวิดีโอต้องไม่ไหลไปเปลี่ยนประโยค */}
+    <div className="prologue-tools" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+      <VideoButton video={STORY_VIDEO} className="prologue-skip">🎬 ดูเป็นวิดีโอ</VideoButton>
+      <button type="button" className="prologue-skip" onClick={onDone}>ข้าม ⏭</button>
+    </div>
   </dialog>;
 }
