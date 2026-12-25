@@ -303,3 +303,7 @@ Green Oak Virtual Plant Lab คือห้องแล็บเสมือน�
 - เสร็จและ commit ใน Branch `worktree-game-feel` (ยังไม่รวมเข้า main/ไม่ push): `game/LevelMap.tsx` แทนการ์ดเลือกด่าน (SPEC § 4.52); tests 409/409
 - ผู้ใช้สั่ง**ไม่ทำหน้าชนะ/แพ้ใหม่** — คงแบบเดิม; เพิ่ม/แก้ด่านให้แก้ `speech`/`play` ใน `game/briefText.ts` ด้วย
 - Milestone G ครบ (P58–P61) — รอผู้ใช้ตรวจรับและตัดสินใจรวมเข้า main
+
+### สถานะเพิ่มเติม 2026-12-25 — รวม Milestone G เข้า main
+- P58–P61 รวมเข้า `main` ในเครื่องแล้ว (fast-forward จาก `worktree-game-feel`); **ยังไม่ push** — เว็บจริงยังเป็น P57
+- เครื่องอื่นที่ดึงไปต้อง `npm install` (เพิ่ม `@fontsource/mitr`)
